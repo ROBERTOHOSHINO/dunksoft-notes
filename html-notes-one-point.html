@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One point at a time. ／ 1ポイントの積み重ね ── 旅するRe-Creator 番外編</title>
+<meta name="description" content="松戸市テニス協会Mリーグ2026、8Tierの最終戦。強風と逆光の中、チームは5対0で勝って3位、Tier残留を決めた。勝利よりもレベルアップ、楽しむことと究めることの継続について。">
+<meta property="og:title" content="1ポイントの積み重ね ── 旅するRe-Creator 番外編">
+<meta property="og:description" content="強風と逆光の最終戦。イレギュラーを楽しめるかが、最後の1ポイントを分ける。">
+<meta property="og:image" content="https://picture.digiterior.net/tennis-01.jpg">
+<meta property="og:url" content="https://notes.digiterior.net/html-notes-one-point">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --paper:#FBF8F2;
+  --ivory:#E8E0D0;
+  --ink:#2A2D3A;
+  --indigo:#1A237E;
+  --gold:#F9A825;
+  --muted:#5F6270;
+  --rule:#D8CFBD;
+  --sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --serif:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --paper:#16182A;
+    --ivory:#24273D;
+    --ink:#E6E1D6;
+    --indigo:#A9B4FF;
+    --muted:#A7A9B8;
+    --rule:#33364E;
+  }
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.95;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--indigo)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.wrap{max-width:38rem;margin:0 auto;padding:0 1.25rem}
+
+/* 冒頭：妻の窓枠の朝焼けを、そのまま表紙の額にする */
+.cover{margin:0;background:var(--ivory)}
+.cover img{width:100%;max-height:78vh;object-fit:cover}
+.cover figcaption{max-width:38rem;margin:0 auto;padding:.6rem 1.25rem 0;font-size:.82rem;color:var(--muted)}
+
+header.title{padding:2.6rem 0 1.4rem}
+.series{margin:0 0 1.4rem;font-size:.9rem;color:var(--muted)}
+.series a{text-decoration:none;border-bottom:1px solid var(--rule)}
+h1{margin:0;font-family:var(--serif);font-weight:700;color:var(--indigo);font-size:clamp(1.6rem,5.2vw,2.2rem);line-height:1.35;letter-spacing:.01em}
+.subtitle{margin:.8rem 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(1.1rem,3.6vw,1.3rem);line-height:1.6}
+.byline{margin:1.2rem 0 0;font-size:.88rem;color:var(--muted)}
+
+h2{font-family:var(--serif);font-weight:700;color:var(--indigo);font-size:1.3rem;line-height:1.5;margin:3rem 0 1rem}
+h3{font-family:var(--serif);font-weight:500;font-size:1.02rem;color:var(--muted);margin:2.2rem 0 .6rem}
+p{margin:0 0 1.15rem}
+ruby rt{font-size:.5em;color:var(--muted)}
+
+.wife{margin:1.2rem 0 1.4rem;padding:1rem 1.2rem;background:var(--ivory);border-radius:2px}
+.wife p{margin:0;font-family:var(--serif);line-height:1.9}
+.wife p+p{margin-top:.5rem}
+.wife cite{display:block;margin-top:.7rem;font-style:normal;font-size:.82rem;color:var(--muted)}
+
+figure.photo{margin:1.8rem 0}
+figure.photo figcaption{margin-top:.55rem;font-size:.86rem;line-height:1.7;color:var(--muted)}
+figure.photo figcaption span{display:block;font-style:italic}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;align-items:start}
+.pair figcaption{grid-column:1/-1}
+figure.small img{max-width:78%;margin:0 auto}
+@media (max-width:30rem){.pair{grid-template-columns:1fr}}
+
+/* 一枚に一か所だけの金：結びの言葉 */
+.spark{margin:2.4rem 0;padding:.2rem 0 .2rem 1.1rem;border-left:4px solid var(--gold)}
+.spark p{margin:0;font-family:var(--serif);font-weight:700;font-size:1.25rem;line-height:1.7;color:var(--indigo)}
+.spark p+p{margin-top:.4rem;font-weight:500;font-size:1rem;color:var(--ink)}
+
+.next{color:var(--muted)}
+
+footer{margin-top:3.5rem;padding:2rem 0 3rem;border-top:1px solid var(--rule)}
+.foot{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
+.foot img{width:116px;height:116px;background:#fff;padding:6px;border-radius:2px}
+.foot p{margin:0;font-size:.88rem;line-height:1.8;color:var(--muted)}
+.tagline{margin-top:1.4rem !important;font-family:var(--serif);color:var(--indigo) !important}
+</style>
+</head>
+<body>
+
+<figure class="cover">
+  <img src="https://picture.digiterior.net/tennis-01.jpg" alt="逆光の中のテニスコート。太陽を背に、シルエットになった選手たち" width="1600" height="1200">
+  <figcaption>強風に、逆光。最終戦のコート</figcaption>
+</figure>
+
+<main class="wrap">
+  <header class="title">
+    <p class="series"><a href="https://notes.digiterior.net/html-notes-re-creator">旅するRe-Creator</a>　番外編</p>
+    <h1>One point at a time.</h1>
+    <p class="subtitle">1ポイントの積み重ね<br>── 強風と逆光の最終戦</p>
+    <p class="byline">2026年11月30日　星野晃一郎 / Roberto Hoshino</p>
+  </header>
+
+  <p>沖縄から帰って3日後、テニスの市民大会の団体戦、松戸市テニス協会のMリーグ2026、休日リーグ8Tierの最終戦があった。旅の話ではないけれど、沖縄篇で書いてきたことと、根っこは同じだと思うので、番外編として残しておきたい。</p>
+
+  <h2>最終戦の前</h2>
+  <p>私たちの松戸TCdは、最終戦の前の時点で2勝3敗、7チーム中5位だった。セット数は12対13、ゲーム数は104対116。最後の相手は3位の小金原f。この一戦で、順位は大きく動く。</p>
+
+  <h2>強風と逆光</h2>
+  <p>当日はホームの松戸テニスクラブ。冷たい強風が吹き、日差しが眩しい。トスは揺れ、サーブは逆光に溶ける。</p>
+  <p>こういう日を、大変だと思うか、イレギュラーを楽しめるか。その違いが、ネットインの幸運を拾えるか、風にさらわれたダウンザラインを受け入れて次の一本に向かえるかを分ける。この日も、会心のダウンザラインが、強風で少しだけアウトになった。それを受け入れられるか、それでもチャレンジし続けるか。最後のポイントは、そこで変わる。</p>
+
+  <h2>準備も試合のうち</h2>
+  <p>風が強いと体が冷える。腰と膝にはカイロ、首にはネックウォーマー、手には熱い缶コーヒー。長いダウンを着込んで待つ人も多いけれど、脱いだ瞬間に体が冷えて固まってしまう。重ね着で、プレーのときにも体温を保てるようにしておく。準備も試合のうちだ。</p>
+
+  <figure class="photo small">
+    <img src="https://picture.digiterior.net/tennis-02.jpg" alt="テニスコートのフェンス越しに、サングラスと蛍光イエローのネックウォーマー姿の筆者" width="1600" height="1200" loading="lazy">
+    <figcaption>首には蛍光イエローのネックウォーマー。テニスボールと同じ色</figcaption>
+  </figure>
+
+  <p>思えば、沖縄のテラスクラブで、朝と夕方にタラソプールで腰を整えてきたのも、この最終戦への準備だったのかもしれない。</p>
+
+  <h2>2対2から、4ゲーム</h2>
+  <p>シングルス2試合を取ったあとのダブルス。2対2から4ゲームを続けて取って、チームの勝利を決めた。これで8Tierの残留が決まった。その勢いのまま、チームは全試合に勝って、5対0。</p>
+  <p>セット数は17対13、ゲーム数も134対128で、ついにプラスに転じた。順位は5位から3位へ。負けた試合でも1セット、1ゲームを大事に取りにいってきた積み重ねが、そのまま順位表に表れた。4勝しているチームにはかなわないけれど、残る他チームの試合の結果次第では、2位も見えている。</p>
+
+  <h2>去年の最終戦、そして監督のころ</h2>
+  <p>去年の最終戦は、トスさえ揺れる台風のような日のシングルスだった。私はぼろ負けした。それでもチームは残りを全部勝って2位に入り、Tierを上げた。今年は、その逆の形で同じ流れが来るかもしれない。</p>
+  <p>監督をしていたころには、こんなこともあった。雨で順延が重なり、最終日がダブルヘッダーになった。5対0と4対1で勝てば逆転優勝だとわかっていたが、メンバーには内緒にした。ホームで5対0、その足でアウェーに移り、最後は3対1から勝ち切って、大逆転で優勝した。結果を知らせなかったのは、目の前の1ポイントだけに集中してほしかったからだ。</p>
+
+  <h2>結び</h2>
+  <p>そのころから、どのチームにも大きな実力差はない。最後に分けるのは、結局メンタルだと思っている。だから普段から、1ポイントの積み重ねしかないと思ってテニスをしている。勝利よりも、レベルアップ。楽しむことと、究めることを続けること。</p>
+  <p>デジタルも同じだ。沖縄篇も、一度で完成したページは一本もなかった。小さな直しを一つずつ重ねて、ようやく人に見せられる形になった。そして今日、ページの末尾に「ひとこと、一文字」の欄ができた。最初の一文字からの、積み重ねが始まる。</p>
+
+  <div class="spark">
+    <p>1ポイントの積み重ねしかない。</p>
+    <p>There is only one point at a time.</p>
+  </div>
+
+  <p class="next">最終順位は、12月6日と13日の他チームの試合で決まる。</p>
+
+  <footer>
+    <div class="foot">
+      <img src="https://picture.digiterior.net/qr-one-point.png" alt="このページのQRコード" width="116" height="116" loading="lazy">
+      <div>
+        <p>このページ：notes.digiterior.net/html-notes-one-point</p>
+        <p>沖縄篇まとめ：<a href="https://notes.digiterior.net/html-notes-okinawa">春の石垣から、秋の首里城へ</a></p>
+        <p>シリーズ一覧：<a href="https://notes.digiterior.net/html-notes-re-creator">旅するRe-Creator</a></p>
+        <p>文と写真：星野晃一郎（Digiterior Studio）</p>
+      </div>
+    </div>
+    <p class="tagline">Love your life, love your time®</p>
+  </footer>
+</main>
+
+<script src="/voices.js" data-sitekey="0x4AAAAAAGZNBchlBvRkvdYH" defer></script>
+</body>
+</html>
