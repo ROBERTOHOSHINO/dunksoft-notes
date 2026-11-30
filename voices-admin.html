@@ -41,6 +41,7 @@ h1{font-size:1.2rem;color:var(--indigo)}
   function key(){var k="";try{k=localStorage.getItem(KEY_NAME)||""}catch(e){}
     if(!k){k=prompt("合言葉（ADMIN_KEY）を入れてください")||"";try{localStorage.setItem(KEY_NAME,k)}catch(e){}}return k}
   var list=document.getElementById("list");
+  function jst(s){if(!s)return"";var d=new Date(String(s).replace(" ","T")+"Z");if(isNaN(d))return s;return d.toLocaleString("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"})+"（日本時間）"}
   function t(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   function load(){
     list.textContent="読み込み中…";
@@ -50,7 +51,7 @@ h1{font-size:1.2rem;color:var(--indigo)}
         if(!v.length){list.appendChild(t("p","empty","該当するひとことはありません。"));return}
         v.forEach(function(x){
           var c=t("div","card");c.appendChild(t("div","k",x.kanji));
-          var b=t("div");b.appendChild(t("div","meta",(x.name||"（名前なし）")+"　"+x.page+"　"+x.created_at));
+          var b=t("div");b.appendChild(t("div","meta",(x.name||"（名前なし）")+"　"+x.page+"　"+jst(x.created_at)));
           if(x.message)b.appendChild(t("p","msg",x.message));
           var a=t("div","act");
           if(status!=="approved"){var ok=t("button","ok","掲載する");ok.onclick=function(){act(x.id,"approve")};a.appendChild(ok)}
