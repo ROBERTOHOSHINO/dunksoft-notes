@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ひとこと欄 管理</title>
+<style>
+:root{--paper:#FBF8F2;--ink:#2A2D3A;--indigo:#1A237E;--muted:#5F6270;--rule:#D8CFBD;--ivory:#E8E0D0;color-scheme:light;
+  font-family:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--paper:#16182A;--ink:#E6E1D6;--indigo:#A9B4FF;--muted:#A7A9B8;--rule:#33364E;--ivory:#24273D;color-scheme:dark}}
+body{margin:0;background:var(--paper);color:var(--ink)}
+.wrap{max-width:40rem;margin:0 auto;padding:1rem}
+h1{font-size:1.2rem;color:var(--indigo)}
+.tabs{display:flex;gap:.4rem;margin:.6rem 0 1rem;flex-wrap:wrap}
+.tabs button,.act button{font:inherit;padding:.5rem .9rem;border:1px solid var(--rule);border-radius:2px;background:transparent;color:var(--ink)}
+.tabs button[aria-pressed="true"]{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.card{display:grid;grid-template-columns:3.4rem 1fr;gap:.8rem;padding:.9rem;margin-bottom:.7rem;background:var(--ivory);border-radius:2px}
+.k{font-size:2.4rem;font-weight:700;text-align:center;line-height:1.1}
+.meta{font-size:.78rem;color:var(--muted)}
+.msg{margin:.3rem 0 .6rem;overflow-wrap:anywhere}
+.act{display:flex;gap:.4rem;flex-wrap:wrap}
+.act .ok{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.empty,.err{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ひとこと欄 管理</h1>
+  <div class="tabs">
+    <button data-s="pending" aria-pressed="true">承認待ち</button>
+    <button data-s="approved" aria-pressed="false">掲載中</button>
+    <button data-s="rejected" aria-pressed="false">非公開</button>
+    <button id="logout">合言葉を消す</button>
+  </div>
+  <div id="list"></div>
+</div>
+<script>
+(function(){
+  var KEY_NAME="voicesAdminKey", status="pending";
+  function key(){var k="";try{k=localStorage.getItem(KEY_NAME)||""}catch(e){}
+    if(!k){k=prompt("合言葉（ADMIN_KEY）を入れてください")||"";try{localStorage.setItem(KEY_NAME,k)}catch(e){}}return k}
+  var list=document.getElementById("list");
+  function t(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function load(){
+    list.textContent="読み込み中…";
+    fetch("/api/voices-admin?status="+status,{headers:{"x-admin-key":key()}})
+      .then(function(r){if(r.status===401){try{localStorage.removeItem(KEY_NAME)}catch(e){}throw new Error("合言葉が違います。再読み込みしてください。")}return r.json()})
+      .then(function(d){list.textContent="";var v=d.voices||[];
+        if(!v.length){list.appendChild(t("p","empty","該当するひとことはありません。"));return}
+        v.forEach(function(x){
+          var c=t("div","card");c.appendChild(t("div","k",x.kanji));
+          var b=t("div");b.appendChild(t("div","meta",(x.name||"（名前なし）")+"　"+x.page+"　"+x.created_at));
+          if(x.message)b.appendChild(t("p","msg",x.message));
+          var a=t("div","act");
+          if(status!=="approved"){var ok=t("button","ok","掲載する");ok.onclick=function(){act(x.id,"approve")};a.appendChild(ok)}
+          if(status!=="rejected"){var no=t("button",null,"非公開にする");no.onclick=function(){act(x.id,"reject")};a.appendChild(no)}
+          var del=t("button",null,"削除");del.onclick=function(){if(confirm("この一文字を削除しますか？"))act(x.id,"delete")};a.appendChild(del);
+          b.appendChild(a);c.appendChild(b);list.appendChild(c)})})
+      .catch(function(e){list.textContent="";list.appendChild(t("p","err",e.message||"読み込めませんでした。"))})}
+  function act(id,action){
+    fetch("/api/voices-admin",{method:"POST",headers:{"content-type":"application/json","x-admin-key":key()},body:JSON.stringify({id:id,action:action})})
+      .then(function(r){return r.json()}).then(load).catch(load)}
+  document.querySelectorAll(".tabs button[data-s]").forEach(function(b){b.onclick=function(){
+    status=b.getAttribute("data-s");document.querySelectorAll(".tabs button[data-s]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});load()}});
+  document.getElementById("logout").onclick=function(){try{localStorage.removeItem(KEY_NAME)}catch(e){}location.reload()};
+  load();
+})();
+</script>
+</body>
+</html>
