@@ -71,7 +71,7 @@
 
     var sec = el("section", { "class": "voices", "aria-labelledby": "voices-title" });
     sec.appendChild(el("h2", { id: "voices-title" }, "ひとこと、一文字"));
-    sec.appendChild(el("p", { "class": "lead" }, "読んで浮かんだ漢字を一文字、残していってください。お名前とひとことは、なくても大丈夫です。"));
+    sec.appendChild(el("p", { "class": "lead" }, "読んで浮かんだ漢字を一文字、残していってください。お名前とひとことは、なくても大丈夫です。書き込みは書き手にすぐ届き、目を通してからここに並びます。"));
     var tiles = el("ul", { "class": "tiles" });
     sec.appendChild(tiles);
 
