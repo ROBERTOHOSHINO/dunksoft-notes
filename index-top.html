@@ -49,6 +49,27 @@
   .three a span{font-size:14px}
   .wife{font-size:15px;margin-top:14px;padding-left:16px;border-left:2px solid var(--indigo)}
   footer{max-width:960px;margin:0 auto;padding:24px;font-size:12px;color:var(--indigo);opacity:.8;border-top:1px solid rgba(26,35,126,.2)}
+  .season{margin:2.6rem 0 .2rem;font-size:13px;letter-spacing:.08em;color:var(--indigo);opacity:.7}
+  h3.mid{font-size:18px;color:var(--indigo);margin:0 0 14px;font-weight:600;line-height:1.5}
+  h3.mid small{display:block;font-size:13px;font-weight:400;opacity:.75;margin-top:4px;line-height:1.7}
+  .feature{display:block;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.45)}
+  .feature img{display:block;width:100%;aspect-ratio:16/7;object-fit:cover}
+  .feature .f-body{display:block;padding:14px 18px 16px;font-size:15px}
+  .feature .f-body b{display:block;color:var(--indigo);font-size:17px;margin-bottom:4px}
+  .feature:hover .f-body b{text-decoration:underline}
+  ol.mini{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:2px}
+  ol.mini li{padding:6px 0;border-bottom:1px solid rgba(26,35,126,.12);font-size:15px}
+  ol.mini a{text-decoration:none}
+  .tag{display:inline-block;min-width:3.6em;font-size:13px;font-weight:600;color:var(--indigo);letter-spacing:.04em}
+  ol.items{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  ol.items li{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;align-items:start;padding:12px;background:rgba(255,255,255,.45)}
+  ol.items li.text{grid-template-columns:1fr}
+  ol.items img{width:7.5rem;height:5.6rem;object-fit:cover;display:block}
+  ol.items .tag{display:block}
+  ol.items a.t{display:block;margin:2px 0 4px;font-weight:600;font-size:16px;line-height:1.55;text-decoration:none;color:var(--indigo)}
+  ol.items a.t:hover{text-decoration:underline}
+  ol.items p{margin:0;font-size:14px;line-height:1.75}
+  @media (max-width:520px){ol.items li{grid-template-columns:5.5rem 1fr;gap:.8rem}ol.items img{width:5.5rem;height:4.4rem}header nav a{margin-left:10px}}
 </style>
 </head>
 <body>
@@ -73,23 +94,48 @@
   <section>
     <p class="label">01 ── 物語</p>
     <h2>旅するRe-Creator<small>検索と広告が並べる玄関の裏に、土地の人だけが知っている勝手口がある。予定を減らすと、人に会う。</small></h2>
-    <ul class="pieces">
-      <li><span class="key">朧月</span> <a href="https://notes.digiterior.net/html-notes-otobutai">すべて手配された夜に、覚えているのは手配されていないものばかり ── 泉涌寺「音舞台」</a><span class="en">Everything was arranged. What we remember was not.</span></li>
-      <li><span class="key">勝手口</span> <a href="https://notes.digiterior.net/html-notes-back-door">玄関は広告のため、勝手口は人のため ── 賤ヶ岳</a><span class="en">The front door is for ads. The back door is for people.</span></li>
-      <li><span class="key">余白</span> <a href="https://notes.digiterior.net/html-notes-sunday-at-one">勝手口は日曜の1時半に開く ── 近江八幡</a><span class="en">The back door opens on Sundays at half past one.</span></li>
-      <li><span class="key">見切り</span> <a href="https://notes.digiterior.net/html-notes-lacollina">観光案内に、勧められる場所はなかった ── 近江八幡から彦根へ</a><span class="en">The tourist office had nothing to recommend.</span></li>
-      <li><span class="key">体力</span> <a href="https://notes.digiterior.net/html-notes-home-a-day-early">余白は、体力で払う ── 奈良から大阪、そして新幹線で帰る</a><span class="en">Slack is paid for in stamina.</span></li>
-      <li><span class="key">番所</span> <a href="https://notes.digiterior.net/html-notes-nakagawa-bansho">誰も改めない番所 ── 中川船番所と清澄庭園</a><span class="en">The checkpoint nobody checks.</span></li>
-    </ul>
 
-    <h3 class="sub">送る旅<small>Journeys of sending off ── 行く旅は土地の人が案内してくれる。送る旅は、先に逝った人たちが迎えに来てくれる。旅の終わりをまとめる句読点として。</small></h3>
-    <ul class="pieces">
-      <li><span class="key">虹</span> <a href="https://notes.digiterior.net/html-notes-rainbow-toyosu">豊洲にかかった橋 ── 父の十七回忌、叔母の四十九日</a><span class="en">A bridge over Toyosu.</span></li>
-      <li><span class="key">床</span> <a href="https://notes.digiterior.net/html-notes-father-soichi">野間道場の床から見ていたもの ── 父・星野操一</a><span class="en">What I saw from the dojo floor.</span></li>
-      <li><span class="key">挨拶</span> <a href="https://notes.digiterior.net/html-notes-mother-yoi">母ヨイを見送った日の言葉</a><span class="en">Words on the day we saw my mother off.</span></li>
-      <li><span class="key">戸籍</span> <a href="https://notes.digiterior.net/html-notes-koseki-hoshino">除籍謄本7通の文字起こし ── 1843–2023</a><span class="en">Reading the family register.</span></li>
-    </ul>
-    <p class="more"><a href="https://notes.digiterior.net/html-notes-re-creator">連作の案内と、沖縄で生まれた名前の話 →</a></p>
+    <p class="season">2026年4月・11月</p>
+    <h3 class="mid">沖縄篇 ── 春の石垣から、秋の首里城へ</h3>
+    <a class="feature" href="https://notes.digiterior.net/html-notes-okinawa">
+      <img src="https://picture.digiterior.net/okinawa-32.jpg" alt="首里城の城壁の上から、正殿越しに那覇の海" loading="lazy">
+      <span class="f-body"><b>From spring stones to an autumn castle.</b>この連作の名前が生まれた春の沖縄と、半年後、首里城正殿の公開初日に合わせた秋の旅。春の4本と秋の5本を、一枚にまとめました。</span>
+    </a>
+    <ol class="mini">
+      <li><span class="tag">左折</span><a href="https://notes.digiterior.net/html-notes-toward-the-sea">予定がないから、道は海の方へ曲がった ── 万座毛</a></li>
+      <li><span class="tag">再会</span><a href="https://notes.digiterior.net/html-notes-end-is-start2">Endは、次のStart ── テラスクラブ アット ブセナ</a></li>
+      <li><span class="tag">継世</span><a href="https://notes.digiterior.net/html-notes-keisei-gate">世を継ぐ門 ── 首里城正殿、公開初日</a></li>
+      <li><span class="tag">手の中</span><a href="https://notes.digiterior.net/html-notes-day-after">昨日の蝶が、今日は手の中に ── 首里城の翌日</a></li>
+      <li><span class="tag">同じ糸</span><a href="https://notes.digiterior.net/html-notes-uza-terrace">一段上の、同じ糸 ── ジ・ウザテラス</a></li>
+    </ol>
+
+    <p class="season">2026年10月</p>
+    <h3 class="mid">湖北・近江・京都・奈良</h3>
+    <ol class="items">
+      <li><img src="https://picture.digiterior.net/otobutai-01.jpg" alt="泉涌寺の参道に並ぶパイプ椅子" loading="lazy"><div><span class="tag">朧月</span><a class="t" href="https://notes.digiterior.net/html-notes-otobutai">すべて手配された夜に、覚えているのは手配されていないものばかり ── 泉涌寺「音舞台」</a><p>参道に並んだパイプ椅子、配られたカイロ、青く照らされたお堂と朧月。</p></div></li>
+      <li><img src="https://picture.digiterior.net/shizugatake-01.jpg" alt="賤ヶ岳" loading="lazy"><div><span class="tag">勝手口</span><a class="t" href="https://notes.digiterior.net/html-notes-back-door">玄関は広告のため、勝手口は人のため ── 賤ヶ岳</a><p>ホテルの支配人のひと言から始まった、賤ヶ岳と湖北の一日。</p></div></li>
+      <li><img src="https://picture.digiterior.net/omihachiman-01.jpg" alt="八幡山ロープウェー" loading="lazy"><div><span class="tag">余白</span><a class="t" href="https://notes.digiterior.net/html-notes-sunday-at-one">勝手口は日曜の1時半に開く ── 近江八幡</a><p>八幡山ロープウェー、ガイドさんと瑞龍寺。勝手口は、曜日と時間で開く。</p></div></li>
+      <li><img src="https://picture.digiterior.net/lacollina-01.jpg" alt="雨のラ コリーナ近江八幡" loading="lazy"><div><span class="tag">見切り</span><a class="t" href="https://notes.digiterior.net/html-notes-lacollina">観光案内に、勧められる場所はなかった ── 近江八幡から彦根へ</a><p>雨のラ コリーナと、壁一面の和菓子の木型。</p></div></li>
+      <li><img src="https://picture.digiterior.net/nara-01.jpg" alt="奈良公園の鹿" loading="lazy"><div><span class="tag">体力</span><a class="t" href="https://notes.digiterior.net/html-notes-home-a-day-early">余白は、体力で払う ── 奈良から大阪、そして新幹線で帰る</a><p>鹿とレンタカー、朝粥、大阪城の堀。一日早く帰るという選び方。</p></div></li>
+    </ol>
+
+    <p class="season">2026年11月</p>
+    <h3 class="mid">近くの旅</h3>
+    <ol class="items">
+      <li><img src="https://picture.digiterior.net/mori-shogunzuka-01.jpg" alt="森将軍塚古墳" loading="lazy"><div><span class="tag">鍵穴</span><a class="t" href="https://notes.digiterior.net/html-notes-keyhole">鍵穴の上に立つ ── 森将軍塚古墳</a><p>前方後円墳の鍵穴の形の上に、自分の足で立って考えたこと。</p></div></li>
+      <li><img src="https://picture.digiterior.net/koto-01.jpg" alt="中川船番所資料館の観覧券" loading="lazy"><div><span class="tag">番所</span><a class="t" href="https://notes.digiterior.net/html-notes-nakagawa-bansho">誰も改めない番所 ── 中川船番所と清澄庭園</a><p>観覧券は広重の「中川口」。再現された番所と、清澄庭園の石。</p></div></li>
+      <li><img src="https://picture.digiterior.net/tennis-01.jpg" alt="テニスコート" loading="lazy"><div><span class="tag">一点</span><a class="t" href="https://notes.digiterior.net/html-notes-one-point">1ポイントの積み重ね ── テニス</a><p>強風と逆光の最終戦。</p></div></li>
+    </ol>
+
+    <p class="season">送る旅</p>
+    <h3 class="mid">Journeys of sending off<small>行く旅は土地の人が案内してくれる。送る旅は、先に逝った人たちが迎えに来てくれる。旅の終わりをまとめる句読点として。</small></h3>
+    <ol class="items">
+      <li><img src="https://picture.digiterior.net/rainbow-toyosu-20261013.jpg" alt="豊洲の虹" loading="lazy"><div><span class="tag">虹</span><a class="t" href="https://notes.digiterior.net/html-notes-rainbow-toyosu">豊洲にかかった橋 ── 父の十七回忌、叔母の四十九日</a><p>途切れない虹を、豊洲の窓から。</p></div></li>
+      <li><img src="https://picture.digiterior.net/father-noma-dojo.jpg" alt="野間道場の父" loading="lazy"><div><span class="tag">床</span><a class="t" href="https://notes.digiterior.net/html-notes-father-soichi">野間道場の床から見ていたもの ── 父・星野操一</a><p>手向けの一文字を、残していただけます。</p></div></li>
+      <li><img src="https://picture.digiterior.net/NO%20RAIN-NO%20RAIBOWS%2020231029.jpg" alt="虹" loading="lazy"><div><span class="tag">挨拶</span><a class="t" href="https://notes.digiterior.net/html-notes-mother-yoi">母ヨイを見送った日の言葉</a><p>告別式の挨拶と、四十九日の御礼。手向けの一文字を、残していただけます。</p></div></li>
+      <li class="text"><div><span class="tag">戸籍</span><a class="t" href="https://notes.digiterior.net/html-notes-koseki-hoshino">除籍謄本7通の文字起こし ── 1843–2023</a><p>七通の除籍謄本を、一字ずつ読んだ記録。</p></div></li>
+    </ol>
+    <p class="more"><a href="https://notes.digiterior.net/html-notes-re-creator">連作の案内と、沖縄で生まれた名前の話 →</a>　<a href="https://notes.digiterior.net/?where=旅">旅の記事をすべて見る →</a></p>
   </section>
 
   <section>
