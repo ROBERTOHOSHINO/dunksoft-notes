@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ノイラートの舟 ── サイトを止めずに、一枚ずつ組み直す｜html-notes</title>
+<meta name="description" content="全体を作り直さずに、少しずつ組み直す。2026年12月2日、移動しながら picture、notes、手向け、index-top を組み直した一日の記録と、その考え方。">
+<style>
+  :root{
+    --ivory:#E8E0D0;   /* マッコウクジラの象牙：地 */
+    --indigo:#1A237E;  /* 神田祭の深い藍：主 */
+    --gold:#F9A825;    /* 柳森神社の薔薇／「網」の金：要点一箇所のみ */
+    --ink:#2B2B2B;
+    color-scheme: light;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ivory);color:var(--ink);
+    font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",Inter,"Noto Sans",sans-serif;
+    line-height:1.9;font-size:17px}
+  main{max-width:720px;margin:0 auto;padding:48px 22px 64px}
+  .meta{font-size:13px;color:var(--indigo);letter-spacing:.08em;margin-bottom:28px}
+  h1{color:var(--indigo);font-size:26px;line-height:1.45;margin:0 0 6px;font-weight:700}
+  .sub{color:var(--indigo);font-size:18px;margin:0 0 36px;opacity:.85}
+  h2{color:var(--indigo);font-size:19px;margin:44px 0 12px;padding-bottom:6px;border-bottom:1px solid rgba(26,35,126,.25)}
+  h2 small{display:block;font-size:13px;font-weight:400;opacity:.75;letter-spacing:.04em}
+  p{margin:0 0 1.1em}
+  ul.keys{list-style:none;padding:0;margin:0 0 1.2em;display:flex;flex-wrap:wrap;gap:8px}
+  ul.keys li{border:1px solid var(--indigo);color:var(--indigo);border-radius:4px;padding:2px 10px;font-size:14px}
+  .spark{border-left:4px solid var(--gold);background:rgba(255,255,255,.55);padding:16px 18px;margin:28px 0;border-radius:2px}
+  .spark b{color:var(--indigo)}
+  rt{font-size:.55em;color:var(--indigo)}
+  blockquote.wife{margin:20px 0 24px;padding:12px 18px;border-left:2px solid var(--indigo);background:rgba(255,255,255,.35);font-size:16px}
+  blockquote.wife p{margin:0 0 .8em}
+  blockquote.wife p:last-child{margin:0}
+  blockquote.wife cite{display:block;font-style:normal;font-size:13px;color:var(--indigo);opacity:.8;margin-top:6px}
+  .photos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 28px}
+  .photos figure{margin:0}
+  .photos img{width:100%;max-width:100%;height:auto;display:block;border-radius:2px}
+  .photos figcaption{font-size:13px;color:var(--indigo);opacity:.8;margin-top:4px}
+  .links{font-size:14px;margin-top:32px;padding-top:12px;border-top:1px solid rgba(26,35,126,.25)}
+  .links a{color:var(--indigo)}
+  .series{margin:28px 0}
+  .series h3{font-size:15px;letter-spacing:.08em;color:var(--indigo);margin:0 0 4px;font-weight:600}
+  .series .when{font-size:13px;color:var(--indigo);opacity:.7;margin:0 0 10px}
+  .series ol{list-style:none;padding:0;margin:0}
+  .series li{padding:10px 0;border-top:1px solid rgba(26,35,126,.15)}
+  .series li:last-child{border-bottom:1px solid rgba(26,35,126,.15)}
+  .series a{color:var(--indigo);text-decoration:none;border-bottom:1px solid rgba(26,35,126,.35)}
+  .series .key{display:inline-block;min-width:3.2em;font-weight:600;color:var(--indigo)}
+  .series .en{display:block;font-size:13px;opacity:.75;margin-top:2px}
+  .series .soon{opacity:.55}
+  .origin a{color:var(--indigo)}
+  .origin{font-size:14px;line-height:1.9;padding:14px 18px;background:rgba(255,255,255,.35);border-left:2px solid var(--gold,#F9A825);margin:24px 0}
+  footer{margin-top:56px;font-size:13px;color:var(--indigo);opacity:.8}
+  table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 24px}
+  th,td{text-align:left;vertical-align:top;padding:8px 10px;border-top:1px solid rgba(26,35,126,.2)}
+  th{color:var(--indigo);font-weight:600;white-space:nowrap}
+  ol.steps{padding-left:1.4em;margin:0 0 1.2em}
+  ol.steps li{margin:0 0 .6em}
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">html-notes ／ Digiterior Studio ／ サイトの作り方 ／ 2026年12月2日</div>
+
+  <h1>Rebuilding the ship at sea.</h1>
+  <p class="sub">ノイラートの舟 ── サイトを止めずに、一枚ずつ組み直す</p>
+
+  <p>今日は、豊洲の図書館から日本橋へ移動しながら、サイトのあちこちを組み直した。写真のギャラリー、notes の一覧、父と母のページ、そして digiterior.net の新しい玄関になる index-top。どれも、全体を止めて作り直したわけではない。動かしたまま、一枚ずつ板を張り替えた。</p>
+  <p>この「組み直し方」そのものを、記録しておきたいと思った。結果のページは残るが、なぜそう変えたかは、放っておくと消えてしまう。</p>
+
+  <h2>海の上で、舟を直す</h2>
+  <p>ウィーン学団の哲学者オットー・ノイラートは、私たちの知識を、港に戻ることのできない舟にたとえた。乾ドックで解体して一から組み直すことはできない。海に浮かべたまま、傷んだ板を一枚ずつ取り替えていくしかない。</p>
+  <p>Webサイトも、ふつうは逆の作り方をする。最初に全体像を大きく決め、メニューを固め、そこにページを流し込む。全体を見直したくなったら「リニューアル」として、いったん全部を作り直す。だから、たいていのサイトは全体の見直しができない。見直すには、舟を港に戻さなければならないからだ。</p>
+
+  <h2>緩く大きく、だんだん細かく</h2>
+  <p>私のやり方は、全体を緩く大きく捉えておいて、細部を少しずつ詰めていく。これは、春に首里城の城壁を見て書いた<a href="https://note.com/roberto_hoshino/n/nb7bf2c76dfc1" target="_blank" rel="noopener">段取り ── 石組みに学ぶプロジェクトの作り方</a>と同じ考えだと思う。詰めすぎた石組みは崩れる。隙間を残しておくと、その隙間があとで余白と呼び直される。最初から全部を決めないから、あとで石を一つ入れ替えられる。</p>
+
+  <h2>今日、張り替えた板</h2>
+  <ol class="steps">
+    <li><b>写真のギャラリー</b>（picture.digiterior.net）。6月に作ったまま、37枚しか載っていなかった。コラム用に上げた写真を登録し直して128枚に。写真からそのコラムへ飛べるようにした。</li>
+    <li><b>notes の一覧</b>。25本で止まっていたのを67本に。色の絞り込みに加えて「旅・場所」の段を足し、月ごとの見出しと写真を付けた。</li>
+    <li><b>手向けの一文字</b>。旅のコラムに付けた「ひとこと欄」を、父と母のページにも。お墓参りのかわりに、漢字を一文字手向けてもらう。</li>
+    <li><b>写真のないコラム</b>。一覧で空欄になっていた論考には、カテゴリーの色の地に、キーワードの漢字を大きく置いた。写真の代わりに、文字が入口になる。</li>
+    <li><b>index-top の物語の段</b>。沖縄篇まとめのページが読みやすかったので、その作り（時期、見出し、写真、一行の紹介）を借りて中項目を立てた。</li>
+    <li><b>気づいた重なり</b>。張り替えてみると、index-top と<a href="https://notes.digiterior.net/html-notes-re-creator">旅するRe-Creatorの案内</a>が、ほとんど同じ形になっていた。そこで、片方を細くした。</li>
+  </ol>
+  <p>6番目が、この方法のいちばん良いところだと思う。一枚張り替えたから、隣の板と同じ形だと分かった。最初に全体を設計していたら、この重なりは図面の上では見えなかったかもしれない。</p>
+
+  <h2>玄関・廊下・書庫</h2>
+  <p>重なりを解くために、ページの役割を三つの段に分けた。</p>
+  <table>
+    <tr><th>玄関</th><td>index-top。何があるかを見せて、奥へ誘う。主張の一文と、三つの扉（物語・招待・仕組み）。物語の扉には、いちばん新しい旅を大きく、これまでの章を小さく。</td></tr>
+    <tr><th>廊下</th><td>旅するRe-Creatorの案内。連作の目録。全章・全記事を章立てで。送る旅もここに移した。</td></tr>
+    <tr><th>書庫</th><td>notes の一覧。旅以外の論考も含めて、すべての文章。</td></tr>
+  </table>
+  <p>「当たり前のものはない。ここでしか出会えない人がいる。」は、COLOURFUL JAPAN の主張そのものなので、玄関の一文にした。案内ページの見出しは「勝手口から入る日本」を前に出した。</p>
+
+  <h2>改めたことを、残す</h2>
+  <p>中川船番所で、誰も改めない番所の話を書いた。改める仕組みがあっても、改める人がいなければ形だけになる。サイトも同じで、組み直した理由を残しておけば、次に改めるときの手がかりになる。どの板を、なぜ、どの順で替えたか。その記録が、舟の航海日誌になる。</p>
+  <p>今日は一日、移動しながら作業していた。図書館の机でも、日本橋のWiFiでも、形ができていく。書くことと、全体の組み方を考えることに専念して、反映は対話の中で済ませる。それが、いまの私の舟の漕ぎ方だ。</p>
+
+  <div class="spark">
+    <p><b>舟は、港に戻らずに組み直す。</b></p>
+    <p>The ship is rebuilt at sea, one plank at a time.</p>
+  </div>
+
+  <p>Love your life, love your time®</p>
+
+  <footer>Digiterior Studio ／ 文：星野晃一郎 ／ <a href="https://notes.digiterior.net/">notes</a> ／ <a href="https://picture.digiterior.net/">picture</a></footer>
+</main>
+</body>
+</html>
