@@ -6,6 +6,23 @@
   "use strict";
   var me = document.currentScript;
   var SITEKEY = (me && me.getAttribute("data-sitekey")) || "";
+  var MODE = (me && me.getAttribute("data-mode")) || "";
+  // 手向け（命日・追悼のページ）の言葉。data-mode="tamuke" で切り替わる
+  var T = MODE === "tamuke" ? {
+    title: "手向けの一文字",
+    lead: "お墓参りのかわりに、浮かんだ漢字を一文字、手向けてください。お名前と想い出のひとことも、よろしければ。書き込みは家族にすぐ届き、目を通してからここに並びます。",
+    empty: "最初の一文字を、どうぞ。",
+    btn: "手向ける",
+    thanks: "ありがとうございます。目を通してから、ここに並べます。",
+    msgLabel: "想い出のひとこと（任意・140字まで）"
+  } : {
+    title: "ひとこと、一文字",
+    lead: "読んで浮かんだ漢字を一文字、残していってください。お名前とひとことは、なくても大丈夫です。書き込みは書き手にすぐ届き、目を通してからここに並びます。",
+    empty: "まだ、ひとことはありません。最初の一文字をどうぞ。",
+    btn: "残す",
+    thanks: "ありがとうございます。確認してから掲載します。",
+    msgLabel: "ひとこと（任意・140字まで）"
+  };
   var PAGE = location.pathname.replace(/\.html$/, "").replace(/\/+$/, "") || "/";
 
   var css = [
@@ -45,7 +62,7 @@
   function render(list, box) {
     box.textContent = "";
     if (!list.length) {
-      box.appendChild(el("li", { "class": "empty" }, "まだ、ひとことはありません。最初の一文字をどうぞ。"));
+      box.appendChild(el("li", { "class": "empty" }, T.empty));
       return;
     }
     list.forEach(function (v) {
@@ -70,8 +87,8 @@
     var style = el("style"); style.textContent = css; document.head.appendChild(style);
 
     var sec = el("section", { "class": "voices", "aria-labelledby": "voices-title" });
-    sec.appendChild(el("h2", { id: "voices-title" }, "ひとこと、一文字"));
-    sec.appendChild(el("p", { "class": "lead" }, "読んで浮かんだ漢字を一文字、残していってください。お名前とひとことは、なくても大丈夫です。書き込みは書き手にすぐ届き、目を通してからここに並びます。"));
+    sec.appendChild(el("h2", { id: "voices-title" }, T.title));
+    sec.appendChild(el("p", { "class": "lead" }, T.lead));
     var tiles = el("ul", { "class": "tiles" });
     sec.appendChild(tiles);
 
@@ -82,11 +99,11 @@
     var l2 = el("label", null, "お名前・ニックネーム（任意）");
     var name = el("input", { name: "name", maxlength: "30", autocomplete: "nickname" });
     l2.appendChild(name);
-    var l3 = el("label", null, "ひとこと（任意・140字まで）");
+    var l3 = el("label", null, T.msgLabel);
     var msg = el("textarea", { name: "message", maxlength: "140" });
     l3.appendChild(msg);
     var ts = el("div", { "class": "cf-turnstile", "data-sitekey": SITEKEY, "data-language": "ja" });
-    var btn = el("button", { type: "submit" }, "残す");
+    var btn = el("button", { type: "submit" }, T.btn);
     var status = el("p", { "class": "status", role: "status" });
     var note = el("p", { "class": "note" }, "いただいた一文字は、確認してから掲載します。メールアドレスなどはお預かりしません。");
     [l1, l2, l3, ts, btn, status, note].forEach(function (x) { form.appendChild(x); });
@@ -119,7 +136,7 @@
         .then(function (res) {
           if (res.ok) {
             form.reset();
-            status.textContent = "ありがとうございます。確認してから掲載します。";
+            status.textContent = T.thanks;
           } else {
             status.textContent = (res.d && res.d.error) || "うまく送れませんでした。もう一度お試しください。";
           }

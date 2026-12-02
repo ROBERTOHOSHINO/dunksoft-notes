@@ -202,6 +202,24 @@
   }
 
   .card.hidden { display: none; }
+  .coined-badge { align-self: flex-start; }
+  .card-thumb { width: calc(100% + 3rem); margin: -1.25rem -1.5rem .2rem; aspect-ratio: 16/9; object-fit: cover; background: #EEECE6; display:block; }
+  .filter-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+  .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .place-btn { height: 30px; min-width: 30px; padding: 0 10px; border-radius: 15px; border: 0.5px solid rgba(0,0,0,.18);
+    background: #fff; color: var(--text); font-family: inherit; font-size: 13px; cursor: pointer; }
+  .place-btn small { font-size: 10px; color: var(--muted); margin-left: 3px; }
+  .place-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .place-btn.active small { color: #ccc; }
+  .place-btn.series { font-weight: 500; }
+  .search { flex: 1; min-width: 160px; max-width: 280px; height: 30px; padding: 0 12px; border-radius: 15px;
+    border: 0.5px solid rgba(0,0,0,.18); font: inherit; font-size: 13px; background: #fff; }
+  .month { grid-column: 1/-1; background: var(--bg); padding: 1.4rem 1.5rem .5rem; font-size: 12px;
+    letter-spacing: .14em; color: var(--muted); }
+  .month b { font-size: 17px; font-weight: 500; color: var(--text); letter-spacing: .04em; margin-right: .6rem; }
+  .series-tag { font-size: 10px; padding: 1px 7px; border-radius: 9px; background: #F3EBDD; color: #8A5A12; }
+  .empty { grid-column: 1/-1; background: #fff; padding: 2rem; color: var(--muted); }
+  .count { margin-left: 0; }
 
   footer {
     padding: 2rem;
@@ -214,9 +232,11 @@
 
   @media (max-width: 600px) {
     header { padding: 1.5rem 1rem 1rem; }
-    .filter-bar { padding: 1rem; }
+    .filter-bar { padding: 1rem; position: static; }
     .grid { grid-template-columns: 1fr; }
     .card { padding: 1rem; }
+    .card-thumb { width: calc(100% + 2rem); margin: -1rem -1rem .2rem; }
+    .month { padding: 1.2rem 1rem .4rem; }
   }
 </style>
 </head>
@@ -236,109 +256,145 @@
 </header>
 
 <div class="filter-bar">
-  <span class="filter-label">絞り込み</span>
-  <button class="cat-btn btn-認 active" data-cat="認" onclick="toggleFilter('認')">認</button>
-  <button class="cat-btn btn-市 active" data-cat="市" onclick="toggleFilter('市')">市</button>
-  <button class="cat-btn btn-語 active" data-cat="語" onclick="toggleFilter('語')">語</button>
-  <button class="cat-btn btn-町 active" data-cat="町" onclick="toggleFilter('町')">町</button>
-  <button class="btn-all" onclick="resetFilter()">すべて</button>
-  <span class="count" id="count"></span>
-  <a href="map.html" style="margin-left:auto;font-size:12px;letter-spacing:.12em;color:#8a8680;text-decoration:none;white-space:nowrap;align-self:center">全図 NEURAL-MAP →</a>
+  <div class="filter-row">
+    <span class="filter-label">色</span>
+    <button class="cat-btn btn-認 active" data-cat="認" onclick="toggleFilter('認')">認</button>
+    <button class="cat-btn btn-市 active" data-cat="市" onclick="toggleFilter('市')">市</button>
+    <button class="cat-btn btn-語 active" data-cat="語" onclick="toggleFilter('語')">語</button>
+    <button class="cat-btn btn-町 active" data-cat="町" onclick="toggleFilter('町')">町</button>
+    <button class="btn-all" onclick="resetFilter()">すべて</button>
+    <input class="search" id="q" type="search" placeholder="言葉・漢字でさがす" oninput="render()">
+    <span class="count" id="count"></span>
+    <a href="map.html" style="margin-left:auto;font-size:12px;letter-spacing:.12em;color:#8a8680;text-decoration:none;white-space:nowrap;align-self:center">全図 NEURAL-MAP →</a>
+  </div>
+  <div class="filter-row" id="places"><span class="filter-label">旅・場所</span></div>
 </div>
 
 <div class="grid" id="grid"></div>
 
 <footer>
-  notes.digiterior.net &nbsp;·&nbsp; COLOURFUL JAPAN
+  notes.digiterior.net &nbsp;·&nbsp; COLOURFUL JAPAN™ &nbsp;·&nbsp; <a href="https://picture.digiterior.net/" style="color:inherit">picture</a>
 </footer>
 
 <script>
 const CAT_COLORS = { '認':'dot-認', '市':'dot-市', '語':'dot-語', '町':'dot-町' };
+const PLACE_NAMES = { '東':'東京', '軽':'軽井沢', '京':'京都', '近':'近江八幡', '賤':'賤ヶ岳', '奈':'奈良', '阪':'大阪',
+  '沖':'沖縄', '長':'長野', '新':'新潟', '戸':'松戸', '伊':'伊東', '神':'神山' };
+const SERIES = ['旅', '手向'];
+const PIC = 'https://picture.digiterior.net/';
 let allNotes = [];
 let activeFilters = new Set(['認','市','語','町']);
+let place = '';   // 場所の一字、または「旅」「手向」
+
+const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 async function init() {
   try {
-    const res = await fetch('./notes-index.json');
+    const res = await fetch('./notes-index.json', { cache: 'no-cache' });
     allNotes = await res.json();
-    allNotes.sort((a, b) => (b.updated || b.created).localeCompare(a.updated || a.created));
+    allNotes.sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+    buildPlaces();
     applyUrlFilter();
     render();
   } catch(e) {
-    document.getElementById('grid').innerHTML = '<div style="padding:2rem;color:#999;">読み込み中...</div>';
+    document.getElementById('grid').innerHTML = '<div class="empty">読み込めませんでした。再読み込みしてください。</div>';
   }
+}
+
+function buildPlaces() {
+  const box = document.getElementById('places');
+  const count = {};
+  allNotes.forEach(n => {
+    if (n.where) count[n.where] = (count[n.where] || 0) + 1;
+    if (n.series) count[n.series] = (count[n.series] || 0) + 1;
+  });
+  const keys = SERIES.filter(k => count[k])
+    .concat(Object.keys(count).filter(k => !SERIES.includes(k)).sort((a, b) => count[b] - count[a]));
+  keys.forEach(k => {
+    const b = document.createElement('button');
+    b.className = 'place-btn' + (SERIES.includes(k) ? ' series' : '');
+    b.dataset.place = k;
+    b.title = PLACE_NAMES[k] || k;
+    b.innerHTML = esc(k) + '<small>' + count[k] + '</small>';
+    b.onclick = () => { place = (place === k) ? '' : k; syncButtons(); render(); };
+    box.appendChild(b);
+  });
+}
+
+function syncButtons() {
+  document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.toggle('active', activeFilters.has(btn.dataset.cat)));
+  document.querySelectorAll('.place-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.place === place));
+  const params = new URLSearchParams();
+  if (activeFilters.size === 1) params.set('cat', [...activeFilters][0]);
+  if (place) params.set('where', place);
+  history.replaceState(null, '', params.toString() ? '?' + params : location.pathname);
 }
 
 function applyUrlFilter() {
   const params = new URLSearchParams(location.search);
   const cat = params.get('cat');
-  const valid = ['認','市','語','町'];
-  if (cat && valid.indexOf(cat) >= 0) {
-    activeFilters = new Set([cat]);
-    document.querySelectorAll('.cat-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.cat === cat);
-    });
-  }
+  if (cat && CAT_COLORS[cat]) activeFilters = new Set([cat]);
+  place = params.get('where') || params.get('series') || '';
+  syncButtons();
+}
+
+function monthLabel(d) {
+  if (!d) return '日付なし';
+  const [y, m] = d.split('-');
+  return m ? `${y}年${parseInt(m, 10)}月` : `${y}年`;
 }
 
 function render() {
   const grid = document.getElementById('grid');
+  const q = document.getElementById('q').value.trim();
   const filtered = allNotes.filter(n => {
-    const cats = n.category.split('');
-    return cats.some(c => activeFilters.has(c));
+    if (!n.category.split('').some(c => activeFilters.has(c))) return false;
+    if (place && n.where !== place && n.series !== place) return false;
+    if (q && !(n.title + n.keywords + (n.coined || '')).includes(q)) return false;
+    return true;
   });
-
   document.getElementById('count').textContent = filtered.length + ' 件';
+  if (!filtered.length) { grid.innerHTML = '<div class="empty">該当するノートはありません。</div>'; return; }
 
-  grid.innerHTML = filtered.map(n => {
-    const cats = n.category.split('');
-    const dots = cats.map(c => `<div class="cat-dot ${CAT_COLORS[c] || ''}" title="${c}">${c}</div>`).join('');
-    const where = n.where ? `<span class="card-where">${n.where}</span>` : '';
-    const date = (n.updated || n.created) || '';
-    const dateShort = date.length > 7 ? date.slice(0,7) : date;
-    const coined = n.coined ? `<div class="coined-badge">${n.coined}</div>` : '';
-    const keywords = n.keywords ? `<div class="card-keywords">${n.keywords.split('').join(' ')}</div>` : '';
-
-    return `<a class="card" href="./${n.file}">
+  let html = '', cur = null;
+  const perMonth = {};
+  filtered.forEach(n => { const k = monthLabel(n.created); perMonth[k] = (perMonth[k] || 0) + 1; });
+  filtered.forEach(n => {
+    const m = monthLabel(n.created);
+    if (m !== cur) { cur = m; html += `<div class="month"><b>${m}</b>${perMonth[m]} 本</div>`; }
+    const dots = n.category.split('').map(c => `<div class="cat-dot ${CAT_COLORS[c] || ''}" title="${c}">${c}</div>`).join('');
+    const where = n.where ? `<span class="card-where" title="${esc(PLACE_NAMES[n.where] || n.where)}">${esc(n.where)}</span>` : '';
+    const series = n.series ? `<span class="series-tag">${esc(n.series === '旅' ? '旅するRe-Creator' : n.series)}</span>` : '';
+    const thumb = n.picture ? `<img class="card-thumb" loading="lazy" src="${PIC + encodeURIComponent(n.picture)}" alt="">` : '';
+    const coined = n.coined ? `<div class="coined-badge">${esc(n.coined)}</div>` : '';
+    const keywords = n.keywords ? `<div class="card-keywords">${esc(n.keywords.split('').join(' '))}</div>` : '';
+    html += `<a class="card" href="./${encodeURI(n.file)}">
+      ${thumb}
       <div class="card-cats">${dots}</div>
-      <div class="card-title">${n.title}</div>
-      <div class="card-meta">
-        ${where}
-        <span>${dateShort}</span>
-        <span>${n.author || ''}</span>
-      </div>
+      <div class="card-title">${esc(n.title)}</div>
+      <div class="card-meta">${where}<span>${esc(n.created || '')}</span>${series}</div>
       ${keywords}
       ${coined}
     </a>`;
-  }).join('');
+  });
+  grid.innerHTML = html;
 }
 
 function toggleFilter(cat) {
   if (activeFilters.has(cat)) {
     if (activeFilters.size === 1) return;
     activeFilters.delete(cat);
-  } else {
-    activeFilters.add(cat);
-  }
-  document.querySelectorAll('.cat-btn').forEach(btn => {
-    btn.classList.toggle('active', activeFilters.has(btn.dataset.cat));
-  });
-  render();
+  } else activeFilters.add(cat);
+  syncButtons(); render();
 }
 
 function resetFilter() {
   activeFilters = new Set(['認','市','語','町']);
-  document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.add('active'));
-  render();
+  place = ''; document.getElementById('q').value = '';
+  syncButtons(); render();
 }
 
 init();
 </script>
-<script src="lexicon-link.js" defer></script>
-
-<div class="rakkan" style="display:flex;flex-direction:column;align-items:center;gap:.55rem;padding:3.2rem 1rem 2.4rem">
-  <img src="logo-mark.svg" width="22" height="22" alt="digiterior" loading="lazy">
-  <span style="font-size:11px;letter-spacing:.3em;text-indent:.3em;color:#8a8680;font-family:'Noto Sans JP',sans-serif;text-transform:lowercase">digiterior</span>
-</div>
 </body>
 </html>
