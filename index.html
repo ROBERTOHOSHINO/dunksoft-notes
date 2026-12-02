@@ -217,6 +217,14 @@
   .month { grid-column: 1/-1; background: var(--bg); padding: 1.4rem 1.5rem .5rem; font-size: 12px;
     letter-spacing: .14em; color: var(--muted); }
   .month b { font-size: 17px; font-weight: 500; color: var(--text); letter-spacing: .04em; margin-right: .6rem; }
+  .card-tile { width: calc(100% + 3rem); margin: -1.25rem -1.5rem .2rem; aspect-ratio: 16/9; display: flex;
+    align-items: center; justify-content: center; gap: .5rem; font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif; }
+  .card-tile b { font-size: 64px; font-weight: 600; line-height: 1; }
+  .card-tile span { font-size: 20px; letter-spacing: .2em; opacity: .7; writing-mode: vertical-rl; }
+  .tile-認 { background: #E6F1FB; color: var(--認); }
+  .tile-市 { background: #FAEEDA; color: var(--市); }
+  .tile-語 { background: #EEEDFE; color: var(--語); }
+  .tile-町 { background: #EAF3DE; color: var(--町); }
   .series-tag { font-size: 10px; padding: 1px 7px; border-radius: 9px; background: #F3EBDD; color: #8A5A12; }
   .empty { grid-column: 1/-1; background: #fff; padding: 2rem; color: var(--muted); }
   .count { margin-left: 0; }
@@ -231,6 +239,7 @@
   }
 
   @media (max-width: 600px) {
+    .card-tile { width: calc(100% + 2rem); margin: -1rem -1rem .2rem; }
     header { padding: 1.5rem 1rem 1rem; }
     .filter-bar { padding: 1rem; position: static; }
     .grid { grid-template-columns: 1fr; }
@@ -365,7 +374,10 @@ function render() {
     const dots = n.category.split('').map(c => `<div class="cat-dot ${CAT_COLORS[c] || ''}" title="${c}">${c}</div>`).join('');
     const where = n.where ? `<span class="card-where" title="${esc(PLACE_NAMES[n.where] || n.where)}">${esc(n.where)}</span>` : '';
     const series = n.series ? `<span class="series-tag">${esc(n.series === '旅' ? '旅するRe-Creator' : n.series)}</span>` : '';
-    const thumb = n.picture ? `<img class="card-thumb" loading="lazy" src="${PIC + encodeURIComponent(n.picture)}" alt="">` : '';
+    const kw = Array.from(n.keywords || '').filter(c => /[\u3400-\u9FFF]/.test(c));
+    const thumb = n.picture
+      ? `<img class="card-thumb" loading="lazy" src="${PIC + encodeURIComponent(n.picture)}" alt="">`
+      : `<div class="card-tile tile-${n.category[0]}" aria-hidden="true"><b>${esc(kw[0] || n.category[0])}</b><span>${esc(kw.slice(1, 4).join(''))}</span></div>`;
     const coined = n.coined ? `<div class="coined-badge">${esc(n.coined)}</div>` : '';
     const keywords = n.keywords ? `<div class="card-keywords">${esc(n.keywords.split('').join(' '))}</div>` : '';
     html += `<a class="card" href="./${encodeURI(n.file)}">
