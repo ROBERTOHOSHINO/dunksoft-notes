@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>誰も見ていない場所 ── 電源を入れてから、人が使えるまで｜html-notes</title>
+<meta name="description" content="電源ONから人が使えるまでの、誰も見ていない長い旅。ROMチェック、ICE、機械語パッチ、PC-9801、自前のWindows、そしてニーモニックという言葉。1980年代の開発の記憶。">
+<style>
+  :root{
+    --ivory:#E8E0D0;
+    --indigo:#1A237E;
+    --gold:#F9A825;
+    --ink:#2B2B2B;
+    color-scheme: light;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ivory);color:var(--ink);
+    font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",Inter,"Noto Sans",sans-serif;
+    line-height:1.95;font-size:17px}
+  main{max-width:720px;margin:0 auto;padding:48px 22px 64px}
+  .meta{font-size:13px;color:var(--indigo);letter-spacing:.08em;margin-bottom:28px}
+  h1{color:var(--indigo);font-size:26px;line-height:1.45;margin:0 0 6px;font-weight:700}
+  .sub{color:var(--indigo);font-size:18px;margin:0 0 36px;opacity:.85}
+  .lead{font-size:19px;color:var(--indigo);margin:0 0 1.2em;font-weight:600}
+  h2{color:var(--indigo);font-size:20px;margin:52px 0 14px;padding-bottom:6px;border-bottom:1px solid rgba(26,35,126,.25)}
+  h2 .no{display:block;font-size:12px;letter-spacing:.2em;font-weight:400;opacity:.7;margin-bottom:2px}
+  p{margin:0 0 1.1em}
+  b{color:var(--indigo);font-weight:600}
+  code{font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:.92em;background:rgba(255,255,255,.55);padding:0 .3em;border-radius:2px}
+  rt{font-size:.55em;color:var(--indigo)}
+  /* 起動の道のり */
+  ol.boot{list-style:none;margin:20px 0 26px;padding:0 0 0 22px;border-left:2px solid rgba(26,35,126,.3);counter-reset:b}
+  ol.boot li{position:relative;margin:0 0 10px;padding-left:.9em;font-size:16px;line-height:1.7;counter-increment:b}
+  ol.boot li::before{content:counter(b);position:absolute;left:-34px;top:.1em;width:22px;height:22px;border-radius:50%;
+    background:var(--ivory);border:2px solid var(--indigo);color:var(--indigo);font-size:11px;font-weight:600;
+    display:flex;align-items:center;justify-content:center}
+  ol.boot li.first::before,ol.boot li.last::before{background:var(--indigo);color:var(--ivory)}
+  ol.boot li small{display:block;font-size:13px;opacity:.75}
+  ol.boot li.last{font-weight:600;color:var(--indigo);margin-bottom:0}
+  .bits{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+  .bits span{font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:14px;padding:4px 10px;background:rgba(255,255,255,.55);border:1px solid rgba(26,35,126,.2);border-radius:2px;color:var(--indigo)}
+  .note{font-size:14px;padding:12px 16px;background:rgba(255,255,255,.4);border-left:2px solid var(--indigo);margin:0 0 1.1em}
+  .spark{border-left:4px solid var(--gold);background:rgba(255,255,255,.55);padding:16px 18px;margin:32px 0;border-radius:2px}
+  .spark p{margin:0 0 .3em}
+  .spark p:last-child{margin:0;font-size:15px;opacity:.8}
+  .spark b{font-size:19px}
+  .links{font-size:14px;margin-top:36px;padding-top:12px;border-top:1px solid rgba(26,35,126,.25)}
+  .links a{color:var(--indigo)}
+  footer{margin-top:48px;font-size:13px;color:var(--indigo);opacity:.8}
+  footer a{color:var(--indigo)}
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">html-notes ／ Smart Life Styles™ ／ 未来を変えた瞬間のふりかえり ③ ／ 2026年4月28日（12月2日 notesに再編）</div>
+
+  <h1>Where no one was watching.</h1>
+  <p class="sub">誰も見ていない場所 ── 電源を入れてから、人が使えるまで</p>
+
+  <p class="lead">誰も見ていない場所があった。</p>
+  <p>電源を入れてから、人が使えるようになるまでの、長い長い旅。画面には何も映っていない。キーボードも反応しない。でもその暗闇の中で、無数のステップが<ruby>粛々<rt>しゅくしゅく</rt></ruby>と実行されている。私はその旅程を、アセンブラで書いた。</p>
+  <p>1980年代の真ん中。PCがまだ「おもちゃ」と呼ばれていた頃の、開発の記憶をたどる。</p>
+
+  <h2><span class="no">一</span>電源ONから、人が使えるまで</h2>
+  <p>電源が入る。まず動くのはROMだ。</p>
+  <p><b>ROMチェック</b>から始まる。最後の1バイトにチェックサムの補数を入れておいて、全バイトを足したらゼロになる。シンプルで確実。ROMは書き換えられないから、製造時に計算して埋め込んでおく。起動のたびに、自分自身を検証する。</p>
+  <p>次が<b>RAMチェック</b>。全アドレスに値を書いて、読み返す。</p>
+  <div class="bits"><span>55H = 01010101</span><span>AAH = 10101010</span><span>FFH = 11111111</span><span>00H = 00000000</span></div>
+  <p>55Hと、それを反転させたAAHを交互に書くことで、隣り合うビットの干渉と、立ち上がり・立ち下がりの両方のエッジを確かめられる。さらに全ビット1のFFH、全ビット0の00Hも使った。一か所でもエラーがあったら使えない。だから2回チェックする。全アドレスをなめる。8086の時代は640KBの壁があったので、そこまで。</p>
+  <p>ROMとRAMが確かめられると、旅は続く。</p>
+  <ol class="boot">
+    <li class="first">ROMチェック<small>自分自身を検証する</small></li>
+    <li>RAMチェック<small>55H・AAH・FFH・00H を2回</small></li>
+    <li>CPUレジスタ・割り込みベクタテーブルの初期化</li>
+    <li>タイマー・DMA・PIC（割り込みコントローラ）の初期化</li>
+    <li>シリアル・パラレルポートの初期化</li>
+    <li>ビデオコントローラの初期化<small>ここでようやく画面が出る</small></li>
+    <li>キーボードコントローラの初期化</li>
+    <li>ディスクコントローラの初期化</li>
+    <li>IPL（Initial Program Loader）</li>
+    <li>OS読み込み</li>
+    <li>デバイスドライバーのロード</li>
+    <li>DIAG（個別テストプログラム）</li>
+    <li class="last">そしてようやく、人が使える状態になる</li>
+  </ol>
+  <p>今でもDELLのBIOSテストがついている。あれは1980年代から変わっていない思想だ。</p>
+
+  <h2><span class="no">二</span>ICEと、機械語パッチと、紙の上のデバッグ</h2>
+  <p>本格的なデバッグには<b>ICE（In-Circuit Emulator）</b>を使った。CPUソケットにそのまま挿して、実機の状態でステップ実行できる装置。Intel ISIS-IIの開発マシンに載っていた。1台800万円。</p>
+  <p>CPUには動作しているアドレスが保管されているから、<b>Watch dog timer</b>が吠えたとき ── どこかのループで詰まってリセット命令が届かなくなったとき ── 飛んだ場所はわかる。でもそこから先、なぜ詰まったのかを突き止めるのが大変で。リアルタイムシステムの緊急処理は特に。本番環境でWatch dog timerが吠えると大騒ぎだった。</p>
+  <p>そして、<b>機械語パッチ</b>という技がある。</p>
+  <p>機械語を目で読む。頭の中でニーモニックに逆アセンブルする。バグを見つける。使っていないRAMエリアへジャンプするコードを、機械語で直接書く。そのRAMに正しいコードを機械語で書く。元に戻るジャンプを書く。テストする。</p>
+  <p>ROMに焼いてある本番コードは書き換えられない。だからRAMにパッチを当てる。頭の中に8086のオペコード表が入っていないとできない。<code>mov a, 0</code> を <code>3400H</code> に変換する、その逆をやる。</p>
+  <p><b>紙の上のデバッグ</b>もあった。PCがまだ一人に一台あてがわれる前。メインフレームの時代はマシンタイムが貴重で、ソースコードをリストで印刷して、レジスタの値を手で追いながら、頭の中でCPUを動かす。「この時点でAレジスタは何H、フラグはこう、次の分岐はここに飛ぶ」と、鉛筆で書き込みながら。</p>
+  <p>実機に触る前に、完璧にしておく。その習慣が身についた。</p>
+
+  <h2><span class="no">三</span>塾の先生と、キーボードライブラリ</h2>
+  <p>1984年にエンジニアとして入った会社 ── のちのダンクソフト ── に来る前、私は塾の先生をしていた。そのときに<b>CAI（Computer Assisted Instruction）</b>を作った。</p>
+  <p>BASICのINPUT文だと、STOPキーでプログラムが中断してしまう。だからSTOPを効かないようにした。キー入力は割り込みでセンスして、文字を拾っていく仕組みを自分で作った。画面とキーボード入力のライブラリ。ファイルもパラレルで読める仕組み。ランダムファイルとシーケンシャルの両方に対応したファイルシステム。自前のINDEXも用意して、RDBのようなものになっていた。</p>
+  <p>このとき作った資産が、会社に入ってからかなり生きた。</p>
+  <p>コカ・コーラの仕事 ── 滋賀の清涼飲料水の全自動倉庫システム ── は、このライブラリがあったから3か月で目途が立ち、半年で完成した。気象庁の光化学スモッグ注意報システムも同じだった。インタプリタでも速いのはもちろん、レベルの違うライブラリが効いた。</p>
+
+  <h2><span class="no">四</span>MTOS、CP/M-86、そしてマルチタスク</h2>
+  <p>会社で最初に請け負った仕事は、<b>MTOS</b>というマルチタスクOSの上で、CP/M-86互換のファイルシステムを実装し、通信機器全体をコントロールするシステム ── そのBIOSから作る、という仕事だった。</p>
+  <p>最後のほうはタスクレベルのプログラムも書いた。同期・非同期、タスク優先度の制御。マルチタスクモニターは専門の職人のような人がいた世界で、タスクスイッチのタイミングをマイクロ秒単位で設計する、完全な職人芸だった。</p>
+  <p>リアルタイム処理もやった。緊急時の処理が大変で、Watch dog timerと割り込み処理が基本。どこかでループしていると大騒ぎ。</p>
+  <p>ROMで動かすマイコンベースのシステムは、当時は誰もやっていなくて、作るしかなかった。分かっていても繰り返し作れる人が、重宝された時代だった。</p>
+
+  <h2><span class="no">五</span>PC-9801を自費で買った日</h2>
+  <p>Intel ISIS-IIの開発環境を使わせてもらっていたが、やがてクロス環境が変わった。</p>
+  <p>PC-9801のCP/M上に、Intel互換のクロスアセンブラが提供されるようになった。最終オブジェクトコードが9801の上で吐き出されるようになった。複数の人が並行して開発できるようになった。メインフレームの待ち時間がなくなった。超高速で開発できるようになった。</p>
+  <p>当時、世間ではPCはまだ「おもちゃ」という認識だった。でも私たちには、PCの時代が、未来が見えていた。そこに向かって全力で走り始めていた。</p>
+  <p>最初は自費でPC-9801を買った。中古のスタンドアローン機が15万円。8インチのフロッピードライブが中古で20万円、定価は45万円の時代。合計35万円。8インチフロッピー10枚入りのボール箱が、開発に欠かせない記憶媒体だった。</p>
+
+  <h2><span class="no">六</span>MS-DOSの上に、Windowsを作った</h2>
+  <p>PC-9801のグラフィック画面は640×400。グラフィックプレーンが3枚あって、切り替えることでアニメーションが作れた。色も豊富で、アプリケーション開発も進んだ。</p>
+  <p>フジカラー「写ルンです」の年賀状あて名書きシステムを長年やっていた時には、MS-DOSなのにマウスで表書きのレイアウトを入力できる、<b>Windowsシステムを自分たちで作って</b>提供していた。</p>
+  <p>そして1991年6月 ── 幕張メッセで開かれた第1回 Windows World Expo/Tokyo に出展した。Microsoftがまだ日本でWindowsを広めようとしていた頃。出展したのは、MS-DOS用の自前Windowsシステムと、ロサンゼルスの従兄弟の会社が開発した画像データベースの日本語版だった。</p>
+  <p>初日の夜の懇親会で、ビル・ゲイツと直接会って意見を交わした。日本の機器とWindowsとの互換性のなさについて物申した。「何とかします」という返答をもらった。</p>
+  <p>あの頃、世界はまだ、Windowsブレイク前夜だった。</p>
+
+  <h2><span class="no">結</span>ニーモニック ── 記憶の女神の名前</h2>
+  <p>mnemonic。ギリシャ語の μνήμη（mneme）、「記憶」という意味。記憶の女神ムネモシュネー（Mnemosyne）から来ている。Mを読まないのも、ギリシャ語由来だ。英語では「ニーモニック」と読む。</p>
+  <p>何十年かぶりに思い出した言葉だ。</p>
+  <p>会社に入る前、SEの人たちが英語を習いに来ていた。この単語の意味がわからなくて、調布のアメリカンスクールまで聞きに行った。不思議な単語だと思っていた。</p>
+  <p>アセンブラの命令語 ── <code>mov</code>、<code>add</code>、<code>jmp</code> ── それらをニーモニックという。人間が覚えやすいように記号にした、機械語の「記憶術」。その言葉自体が、記憶の女神の名前から来ていた。</p>
+
+  <div class="spark">
+    <p><b>目に見えない場所に、ちゃんと名前がついていた。</b></p>
+    <p>Even in the place no one could see, there was a name.</p>
+  </div>
+
+  <p>Love your life, love your time®</p>
+
+  <div class="links">
+    初出：<a href="https://note.com/roberto_hoshino/n/nc0463b20b253" target="_blank" rel="noopener">note「未来を変えた瞬間のふりかえり③」（2026年4月28日）</a><br>
+    関連：<a href="https://notes.digiterior.net/html-notes-neurath">ノイラートの舟 ── サイトを止めずに、一枚ずつ組み直す</a>
+  </div>
+
+  <footer>Re-Created with Claude.ai ／ Digiterior Studio ／ 文：星野晃一郎 ／ <a href="https://notes.digiterior.net/">notes</a></footer>
+</main>
+<script src="lexicon-link.js" defer></script>
+</body>
+</html>
