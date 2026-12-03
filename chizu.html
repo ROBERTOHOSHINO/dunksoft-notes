@@ -50,6 +50,7 @@
   #map.far .pin.on{transform:scale(.8)}
   #map.mid .pin{transform:scale(.8)}
   .leaflet-div-icon{background:none;border:none}
+  .leaflet-tile-pane{filter:grayscale(.55) sepia(.18) brightness(1.04) contrast(.92)}
   footer{font-size:12px;color:var(--muted);padding:8px 20px;border-top:1px solid var(--line)}
   footer a{color:inherit}
   @media (max-width:820px){
@@ -81,7 +82,7 @@
     </div>
   </aside>
 </div>
-<footer>Re-Created with Claude.ai ／ Digiterior Studio ／ 地図：© OpenStreetMap contributors © CARTO ／ <a href="./">notes</a></footer>
+<footer>Re-Created with Claude.ai ／ Digiterior Studio ／ 地図：© OpenStreetMap contributors ／ <a href="./">notes</a></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -100,9 +101,9 @@ const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 let notes = [], pics = [], markers = {}, current = '';
 
 const map = L.map('map', { zoomControl: true, worldCopyJump: true }).setView([31.5, 133.5], 5);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-  subdomains: 'abcd', maxZoom: 18,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  maxZoom: 18,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 }).addTo(map);
 
 async function load() {
@@ -111,7 +112,7 @@ async function load() {
   build();
   fitJapan(false);
   const want = new URLSearchParams(location.search).get('where');
-  if (want && PLACES[want]) show(want, true);
+  if (want && PLACES[want]) show(want, 'jump');
 }
 
 function counts() {
@@ -151,7 +152,8 @@ function show(k, fly) {
   current = k;
   document.querySelectorAll('.pin').forEach(p => p.classList.toggle('on', p.dataset.k === k));
   const [name, lat, lng] = PLACES[k];
-  if (fly) map.flyTo([lat, lng], Math.max(map.getZoom(), k === '倫' ? 9 : 9), { duration: .8 });
+  if (fly === 'jump') map.setView([lat, lng], 8);
+  else if (fly) map.flyTo([lat, lng], Math.max(map.getZoom(), 8), { duration: .8 });
   const ns = notes.filter(n => n.where === k).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
   const travel = ns.filter(n => n.series === '旅' || n.series === '手向' || n.picture);
   const other = ns.filter(n => !travel.includes(n));
