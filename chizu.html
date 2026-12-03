@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>行った場所の地図｜notes</title>
+<meta name="description" content="行った場所に、コラムと写真が集まる地図。地図が育つと、コラムが増え、行く機会が増え、会いたい人が増え、勝手口も増える。">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+  :root{ --ivory:#E8E0D0; --indigo:#1A237E; --gold:#F9A825; --ink:#2B2B2B; --muted:#6b6b66; --line:rgba(26,35,126,.18); color-scheme: light; }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:var(--ivory);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;display:flex;flex-direction:column}
+  header{padding:14px 20px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  header h1{margin:0;font-size:22px;color:var(--indigo);font-weight:600;letter-spacing:.02em}
+  header h1 small{display:block;font-size:12px;font-weight:400;color:var(--muted);letter-spacing:.06em;margin-top:2px}
+  header nav{font-size:13px;display:flex;gap:14px;flex-wrap:wrap}
+  header nav a, header nav button{color:var(--indigo);text-decoration:none;background:none;border:none;font:inherit;cursor:pointer;padding:0}
+  header nav a:hover, header nav button:hover{text-decoration:underline}
+  .wrap{flex:1;display:grid;grid-template-columns:1fr 380px;min-height:0}
+  #map{min-height:420px;background:#dcd6c8}
+  aside{overflow:auto;border-left:1px solid var(--line);background:rgba(255,255,255,.35);padding:18px 18px 28px}
+  aside h2{margin:0 0 2px;font-size:22px;color:var(--indigo)}
+  aside h2 .k{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--indigo);color:var(--ivory);font-size:17px;margin-right:8px;vertical-align:-4px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+  .sum{font-size:13px;color:var(--muted);margin:0 0 14px}
+  h3{font-size:13px;letter-spacing:.1em;color:var(--indigo);margin:18px 0 8px;font-weight:600}
+  ol.notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  ol.notes a{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.55);padding:6px}
+  ol.notes a:hover b{text-decoration:underline}
+  ol.notes img, ol.notes .tile{width:64px;height:48px;object-fit:cover;display:block}
+  ol.notes .tile{display:flex;align-items:center;justify-content:center;background:#EEEDFE;color:#534AB7;font-size:22px;font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+  ol.notes b{display:block;font-size:14px;font-weight:600;color:var(--indigo);line-height:1.45}
+  ol.notes small{font-size:11px;color:var(--muted)}
+  details summary{cursor:pointer;font-size:13px;color:var(--indigo);margin:14px 0 8px}
+  .pics{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .pics a{display:block;aspect-ratio:1/1;background:#d8d2c4}
+  .pics img{width:100%;height:100%;object-fit:cover;display:block}
+  .more{display:inline-block;margin-top:10px;font-size:13px;color:var(--indigo)}
+  .intro p{font-size:14px;line-height:1.9;margin:0 0 .8em}
+  .intro .chain{font-size:15px;color:var(--indigo);font-weight:600;line-height:2}
+  .plist{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .plist button{border:1px solid var(--line);background:#fff;border-radius:16px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+  .plist button small{color:var(--muted);font-size:11px;margin-left:3px}
+  .pin{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--indigo);color:var(--ivory);
+    font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;box-shadow:0 0 0 3px rgba(232,224,208,.9),0 2px 6px rgba(0,0,0,.3);
+    transition:transform .12s}
+  .pin.on{background:var(--gold);color:var(--indigo);transform:scale(1.15)}
+  #map.far .pin{transform:scale(.62)}
+  #map.far .pin.on{transform:scale(.8)}
+  #map.mid .pin{transform:scale(.8)}
+  .leaflet-div-icon{background:none;border:none}
+  footer{font-size:12px;color:var(--muted);padding:8px 20px;border-top:1px solid var(--line)}
+  footer a{color:inherit}
+  @media (max-width:820px){
+    .wrap{grid-template-columns:1fr;grid-template-rows:56vh auto}
+    aside{border-left:none;border-top:1px solid var(--line)}
+    header{padding:12px 16px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>行った場所の地図<small>A map of places I went ── notes と picture が、場所で集まる</small></h1>
+  <nav>
+    <button type="button" id="fit-japan">日本</button>
+    <button type="button" id="fit-world">世界</button>
+    <a href="./">notes 一覧</a>
+    <a href="https://picture.digiterior.net/">picture</a>
+    <a href="html-notes-re-creator">旅するRe-Creator</a>
+  </nav>
+</header>
+<div class="wrap">
+  <div id="map" role="application" aria-label="行った場所の地図"></div>
+  <aside id="panel">
+    <div class="intro">
+      <p>ピンを押すと、その場所で書いたコラムと、撮った写真が並びます。</p>
+      <p class="chain">地図が育つ ＝ コラムが増える ＝ 行く機会が増える ＝ 会いたい人が増える ＝ 勝手口も増える</p>
+      <h3>場所</h3>
+      <ul class="plist" id="plist"></ul>
+    </div>
+  </aside>
+</div>
+<footer>Re-Created with Claude.ai ／ Digiterior Studio ／ 地図：© OpenStreetMap contributors © CARTO ／ <a href="./">notes</a></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+// 場所の一字 → 名前と位置（地域単位。細かいピンは、あとで記事ごとに足していく）
+const PLACES = {
+  '東': ['東京', 35.660, 139.790], '沖': ['沖縄', 26.40, 127.85], '近': ['近江八幡', 35.128, 136.098],
+  '京': ['京都', 35.012, 135.768], '奈': ['奈良', 34.685, 135.805], '賤': ['賤ヶ岳', 35.526, 136.180],
+  '阪': ['大阪', 34.687, 135.526], '戸': ['松戸', 35.787, 139.903], '幕': ['幕張', 35.648, 140.034],
+  '富': ['富士', 35.361, 138.727], '松': ['松江', 35.468, 133.048], '倫': ['ロンドン', 51.507, -0.128],
+  '那': ['那須', 37.07, 140.00], '熱': ['熱海', 35.096, 139.072], '横': ['横浜', 35.510, 139.606],
+  '長': ['信州', 36.540, 138.129], '伊': ['伊東', 34.966, 139.102], '軽': ['軽井沢', 36.348, 138.597],
+  '新': ['新潟', 37.916, 139.036], '神': ['神山', 33.967, 134.350]
+};
+const PIC = 'https://picture.digiterior.net/';
+const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let notes = [], pics = [], markers = {}, current = '';
+
+const map = L.map('map', { zoomControl: true, worldCopyJump: true }).setView([31.5, 133.5], 5);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+  subdomains: 'abcd', maxZoom: 18,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+}).addTo(map);
+
+async function load() {
+  try { notes = await (await fetch('./notes-index.json', { cache: 'no-cache' })).json(); } catch (e) { notes = []; }
+  try { pics = await (await fetch(PIC + 'picture-index.json', { cache: 'no-cache' })).json(); } catch (e) { pics = []; }
+  build();
+  fitJapan(false);
+  const want = new URLSearchParams(location.search).get('where');
+  if (want && PLACES[want]) show(want, true);
+}
+
+function counts() {
+  const c = {};
+  notes.forEach(n => { if (PLACES[n.where]) (c[n.where] = c[n.where] || { n: 0, p: 0 }).n++; });
+  pics.forEach(p => { if (PLACES[p.where]) (c[p.where] = c[p.where] || { n: 0, p: 0 }).p++; });
+  return c;
+}
+
+function build() {
+  const c = counts();
+  const keys = Object.keys(c).sort((a, b) => (c[b].n + c[b].p) - (c[a].n + c[a].p));
+  keys.forEach(k => {
+    const [name, lat, lng] = PLACES[k];
+    const total = c[k].n + c[k].p;
+    const size = Math.round(Math.min(46, 24 + Math.sqrt(total) * 2.4));
+    const icon = L.divIcon({ className: '', iconSize: [size, size], iconAnchor: [size / 2, size / 2],
+      html: `<div class="pin" data-k="${k}" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .48)}px">${esc(k)}</div>` });
+    const m = L.marker([lat, lng], { icon, title: `${name}（コラム${c[k].n}・写真${c[k].p}）`, keyboard: true, zIndexOffset: total * 10 }).addTo(map);
+    m.on('click', () => show(k));
+    markers[k] = m;
+  });
+  document.getElementById('plist').innerHTML = keys.map(k =>
+    `<li><button type="button" data-k="${k}">${esc(PLACES[k][0])}<small>${c[k].n}・${c[k].p}</small></button></li>`).join('');
+  document.querySelectorAll('#plist button').forEach(b => b.onclick = () => show(b.dataset.k, true));
+}
+
+function noteItem(n) {
+  const kw = Array.from(n.keywords || '').filter(ch => /[㐀-鿿]/.test(ch));
+  const th = n.picture
+    ? `<img src="${PIC + encodeURIComponent(n.picture)}" alt="" loading="lazy">`
+    : `<span class="tile">${esc(kw[0] || n.category[0] || '語')}</span>`;
+  return `<li><a href="./${encodeURI(n.file.replace(/\.html$/, ''))}">${th}<span><b>${esc(n.title)}</b><small>${esc(n.created || '')}</small></span></a></li>`;
+}
+
+function show(k, fly) {
+  current = k;
+  document.querySelectorAll('.pin').forEach(p => p.classList.toggle('on', p.dataset.k === k));
+  const [name, lat, lng] = PLACES[k];
+  if (fly) map.flyTo([lat, lng], Math.max(map.getZoom(), k === '倫' ? 9 : 9), { duration: .8 });
+  const ns = notes.filter(n => n.where === k).sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+  const travel = ns.filter(n => n.series === '旅' || n.series === '手向' || n.picture);
+  const other = ns.filter(n => !travel.includes(n));
+  const ps = pics.filter(p => p.where === k).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  let h = `<h2><span class="k">${esc(k)}</span>${esc(name)}</h2><p class="sum">コラム ${ns.length}本 ・ 写真 ${ps.length}枚</p>`;
+  if (travel.length) h += `<h3>コラム</h3><ol class="notes">${travel.map(noteItem).join('')}</ol>`;
+  if (other.length) h += travel.length
+    ? `<details><summary>この場所で書いた、ほかのコラム ${other.length}本</summary><ol class="notes">${other.map(noteItem).join('')}</ol></details>`
+    : `<h3>コラム</h3><ol class="notes">${other.map(noteItem).join('')}</ol>`;
+  if (ps.length) {
+    h += `<h3>写真</h3><div class="pics">${ps.slice(0, 12).map(p =>
+      `<a href="${PIC}?where=${encodeURIComponent(k)}" title="${esc(p.title)}"><img src="${PIC + encodeURIComponent(p.file)}" alt="${esc(p.title)}" loading="lazy"></a>`).join('')}</div>`;
+    h += `<a class="more" href="${PIC}?where=${encodeURIComponent(k)}">${esc(name)}の写真をすべて見る（${ps.length}枚）→</a>`;
+  }
+  h += `<p><button type="button" class="more" id="back" style="background:none;border:none;padding:0;cursor:pointer;font:inherit">← 場所の一覧へ</button></p>`;
+  const panel = document.getElementById('panel');
+  panel.dataset.intro = panel.dataset.intro || panel.innerHTML;
+  panel.innerHTML = h; panel.scrollTop = 0;
+  document.getElementById('back').onclick = () => { panel.innerHTML = panel.dataset.intro; build2(); current = '';
+    document.querySelectorAll('.pin').forEach(p => p.classList.remove('on')); history.replaceState(null, '', location.pathname); };
+  history.replaceState(null, '', '?where=' + encodeURIComponent(k));
+}
+function build2() { document.querySelectorAll('#plist button').forEach(b => b.onclick = () => show(b.dataset.k, true)); }
+
+function fitJapan(anim) {
+  const ll = Object.entries(markers).filter(([k]) => k !== '倫').map(([, m]) => m.getLatLng());
+  if (!ll.length) return;
+  const b = L.latLngBounds(ll).pad(.12);
+  anim ? map.flyToBounds(b, { duration: .8 }) : map.fitBounds(b);
+}
+function zoomClass() { const z = map.getZoom(), el = document.getElementById('map');
+  el.classList.toggle('far', z <= 5); el.classList.toggle('mid', z === 6); }
+map.on('zoomend', zoomClass); zoomClass();
+document.getElementById('fit-japan').onclick = () => fitJapan(true);
+document.getElementById('fit-world').onclick = () => map.flyToBounds(L.latLngBounds(Object.values(markers).map(m => m.getLatLng())).pad(.15), { duration: .8 });
+load();
+</script>
+</body>
+</html>
