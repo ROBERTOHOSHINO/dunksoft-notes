@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>舟を直しながら進む対話 ── 二日間、移動しながらサイトを組み直した｜html-notes</title>
+<meta name="description" content="Claude.aiとの対話の記録。忘れていた写真ギャラリーの発掘から、索引、手向けの一文字、玄関・廊下・書庫、辞書、行った場所の地図まで。2026年12月2日〜3日、図書館と日本橋とテニスコートのあいだで。">
+<style>
+  :root{
+    --ivory:#E8E0D0;
+    --indigo:#1A237E;
+    --gold:#F9A825;
+    --ink:#2B2B2B;
+    color-scheme: light;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ivory);color:var(--ink);
+    font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",Inter,"Noto Sans",sans-serif;
+    line-height:1.9;font-size:17px}
+  main{max-width:720px;margin:0 auto;padding:48px 22px 64px}
+  .meta{font-size:13px;color:var(--indigo);letter-spacing:.08em;margin-bottom:28px}
+  h1{color:var(--indigo);font-size:26px;line-height:1.45;margin:0 0 6px;font-weight:700}
+  .sub{color:var(--indigo);font-size:18px;margin:0 0 30px;opacity:.85}
+  .lead{margin:0 0 1.1em}
+  h2{color:var(--indigo);font-size:19px;margin:48px 0 14px;padding-bottom:6px;border-bottom:1px solid rgba(26,35,126,.25)}
+  h2 small{display:block;font-size:12px;font-weight:400;opacity:.7;letter-spacing:.12em;margin-bottom:2px}
+  p{margin:0 0 1.1em}
+  .talk{margin:0 0 14px;display:grid;grid-template-columns:4.2em 1fr;gap:.6em;align-items:start}
+  .talk .who{font-size:14px;font-weight:700;padding-top:.15em;letter-spacing:.04em}
+  .talk.r .who{color:var(--indigo)}
+  .talk.c .who{color:#8A6100}
+  .talk.c .say{padding-left:.9em;border-left:2px solid rgba(249,168,37,.6)}
+  .talk .say p{margin:0 0 .6em}
+  .talk .say p:last-child{margin:0}
+  .knot{margin:18px 0 22px;padding:12px 16px;background:rgba(255,255,255,.5);font-size:15.5px}
+  .knot b{color:var(--indigo)}
+  figure{margin:20px 0 26px}
+  figure img{display:block;width:100%;height:auto;border-radius:2px}
+  figcaption{font-size:13px;color:var(--indigo);opacity:.8;margin-top:6px}
+  dl.found{margin:8px 0 24px;display:grid;grid-template-columns:9.5em 1fr;gap:10px 14px}
+  dl.found dt{color:var(--indigo);font-weight:700}
+  dl.found dd{margin:0}
+  .spark{border-left:4px solid var(--gold);background:rgba(255,255,255,.55);padding:16px 18px;margin:32px 0;border-radius:2px}
+  .spark p{margin:0 0 .3em}
+  .spark p:last-child{margin:0;font-size:15px;opacity:.8}
+  .spark b{color:var(--indigo);font-size:18px}
+  .links{font-size:14px;margin-top:36px;padding-top:12px;border-top:1px solid rgba(26,35,126,.25)}
+  .links a, main a{color:var(--indigo)}
+  footer{margin-top:48px;font-size:13px;color:var(--indigo);opacity:.8}
+  @media (max-width:520px){
+    .talk{grid-template-columns:1fr;gap:.1em}
+    .talk.c .say{padding-left:.7em}
+    dl.found{grid-template-columns:1fr;gap:2px 0}
+    dl.found dd{margin-bottom:10px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="meta">html-notes ／ Smart Life Styles™ ／ Claude.ai との対話 ／ 2026年12月2日〜3日 ／ Re-Created with Claude.ai</div>
+
+  <figure style="margin-top:0">
+    <img src="https://picture.digiterior.net/toyosu-park-shadows-20261203.jpg" alt="図書館のテラスから見下ろした豊洲公園。夕陽に向かう歩道に、長い影" width="1536" height="2048" loading="lazy" style="aspect-ratio:3/2;object-fit:cover;object-position:center 35%">
+    <figcaption>12月3日、図書館のテラスから。歩いている人の影の長さで、季節が分かる。</figcaption>
+  </figure>
+
+  <h1>A dialogue that rebuilt the ship at sea.</h1>
+  <p class="sub">舟を直しながら進む対話 ── 二日間、移動しながらサイトを組み直した</p>
+
+  <p class="lead">2026年12月2日と3日。豊洲の図書館、日本橋のシェアオフィス、そしてテニススクールのあいだで、Claude.ai と対話しながら、写真のギャラリー、notes の一覧、旅の案内、辞書、地図を組み直しました。</p>
+  <p class="lead">きっかけは「あの写真ギャラリー、増やせるんだったっけ？」という、ほとんど忘れていた仕組みへの問いでした。そこから一つずつ板を張り替えていった過程を、できるだけそのままお届けします。考え方のまとめは<a href="html-notes-neurath">ノイラートの舟</a>に書きました。こちらは、その対話篇です。</p>
+
+  <h2><small>一</small>忘れていた仕組みを、掘り起こす</h2>
+  <div class="talk r"><span class="who">星野</span><div class="say"><p>picture.digiterior.net の写真は、更新して増やせるんでしたか？　あまりにも昔なので、経緯も機能も忘れてます。</p></div></div>
+  <div class="talk c"><span class="who">Claude</span><div class="say"><p>増やせます。写真は一覧のデータに登録されたものだけが表示される仕組みです。いまリポジトリには139枚ありますが、ギャラリーに出ているのは37枚だけ。7月以降にコラム用に上げた沖縄や関西の写真は、登録されないまま眠っています。</p></div></div>
+  <div class="talk r"><span class="who">星野</span><div class="say"><p>表記も Digiterior がいいですね。お願いします。図書館からの夕陽が凄い！</p></div></div>
+  <div class="knot"><b>見えてきたこと：</b>写真はあった。つながっていなかっただけ。忘れていた仕組みも、問いを一つ投げれば、経緯ごと掘り起こせる。</div>
+
+  <h2><small>二</small>眠りながら考えたこと</h2>
+  <div class="talk r"><span class="who">星野</span><div class="say">
+    <p>昨日寝ながら考えたことをメモします。</p>
+    <p>一、picture から元のコラムに飛べないか。二、notes の一覧を更新していないので、溜まっているもの全体を表示できないか。旅とか沖、京、軽なども分類に足したい。三、父と母の命日に上げた手向けのページにコメントが書けると、お墓参りみたいなことができる。親族や友人が書き込んでくれると、ずっと残るし、想い出が続いていく。</p>
+  </div></div>
+  <div class="talk c"><span class="who">Claude</span><div class="say">
+    <p>三つとも形にしました。写真を開くと「この写真のコラムを読む」が出ます。notes の一覧は25本から67本に。「旅・場所」の段を足し、月ごとの見出しと写真を付けました。手向けは、旅のひとこと欄を言葉だけ「手向けの一文字」に切り替えて、父と母のページに置いています。</p>
+  </div></div>
+  <div class="knot"><b>見えてきたこと：</b>夢の中のメモは、翌朝の仕様書になる。お墓参りのかわりに、漢字を一文字手向ける。</div>
+
+  <h2><small>三</small>書くことに、専念できる</h2>
+  <div class="talk r"><span class="who">星野</span><div class="say"><p>index が毎回気をつかうのと、ダウンロードすると「2」ができてしまうのも混乱のもとなので、コミットして PUSH してくださいませ。</p></div></div>
+  <div class="talk c"><span class="who">Claude</span><div class="say"><p>GitHub のアプリを一度つないでいただければ、こちらから直接反映できます。……つながりました。今後は、頼んでいただければ反映まで済ませます。</p></div></div>
+  <div class="talk r"><span class="who">星野</span><div class="say"><p>書くこと、全体レイアウトの修正に専念できるわけですね。</p></div></div>
+  <div class="knot"><b>見えてきたこと：</b>役割が少し変わった。ファイルを運ぶ人から、入口を見つける人へ。</div>
+
+  <h2><small>四</small>玄関・廊下・書庫</h2>
+  <div class="talk r"><span class="who">星野</span><div class="say"><p>index-top と沖縄編のまとめページを比べると、後者が見やすい。うまく融合して、index-top を変えられればと。大項目、中項目くらいのレベル分けがあるといいのかも。普通ならメニューからやり直すんでしょうけれど、少しずつ改善する方を選びたい。ノイラートの舟みたいに。</p></div></div>
+  <div class="talk c"><span class="who">Claude</span><div class="say"><p>沖縄編の作り（時期、見出し、写真、一行の紹介）を借りて、物語の段に中項目を立てました。</p></div></div>
+  <div class="talk r"><span class="who">星野</span><div class="say"><p>早っ。良いです。……旅するRe-Creator の案内ページと index-top が、ダブってるのかな？　似てるよね。</p></div></div>
+  <div class="talk c"><span class="who">Claude</span><div class="say"><p>かなり重なっています。役割を三つに分けてはどうでしょう。index-top は玄関、案内ページは廊下、notes の一覧は書庫。玄関には、いちばん新しい旅と、章のカードだけを置きます。</p></div></div>
+  <div class="talk r"><span class="who">星野</span><div class="say"><p>確かにきれいに整理できて、すっきりしますね。こういう構成変更の過程、考え方の経過も残せるといい。大概の Web サイトは、全体の見直しができない。大事な話なので、別ページで記録しておきたい。</p></div></div>
+  <div class="knot"><b>見えてきたこと：</b>一枚張り替えたから、隣の板と同じ形だと分かった。重なりは、図面の上では見えない。</div>
+
+  <h2><small>五</small>できた、のすぐ後に</h2>
+  <div class="talk r"><span class="who">星野</span><div class="say">
+    <p>picture にも notes と同じ漢字のカテゴリーを当てはめると、コラムとは別の入口、勝手口ができる？</p>
+  </div></div>
+  <div class="talk c"><span class="who">Claude</span><div class="say"><p>写真のキーワードの漢字を押すと、同じ一字を持つ写真だけが集まるようにしました。「蝶」で8枚、「縁」で14枚。コラムは記事から入りますが、こちらは一字から入ります。</p></div></div>
+  <div class="talk r"><span class="who">星野</span><div class="say"><p>この処理も見直してください。ここも大事で。大きな改良をして安心すると、すぐにその追加機能の不具合や、意外なコンフリクトが起きている。でも、できたことに喜んじゃうので見逃したり、後でもいいやになる。人間同士でこれをやっていて、「できたわーい！」と言っている人に「これも」とは頼みにくい。そういうためらいがなくなっているのも、とても良い関係だなと思います。</p></div></div>
+  <div class="talk c"><span class="who">Claude</span><div class="say"><p>点検したら、ありました。写真から飛ぶ先のうち4枚が、記事ではなく沖縄篇のまとめページを指していた。記事を優先するように直しました。</p></div></div>
+  <div class="knot"><b>見えてきたこと：</b>できた、のすぐ後に、もう一枚だけ板を叩いてみる。AI との仕事のいちばんのコツは、たぶんここにある。</div>
+
+  <h2><small>六</small>戻れるから、進める</h2>
+  <div class="talk r"><span class="who">星野</span><div class="say"><p>機能追加の副作用を見越せればいいけど、大規模だとなかなか難しい。いったん前に進んだものを元にも戻せず、どんどん複雑で、似たようなルーチンばかりになる。普通はテストサイトでじっくり検証して、余計に訳がわからなくなる。前に進むことにためらいがなくなるのは、とても良いことだと思う。</p></div></div>
+  <div class="talk c"><span class="who">Claude</span><div class="say"><p>ためらいがないのは、戻れるからだと思います。今日の変更は一枚ずつ小さく記録してあって、まずい一枚だけを戻せる。そしてもう一つ、最後に実物を見て確かめる人の目。横浜の写真の富士山が、決勝の日だけスタジアムに現れたものだったことは、記録のどこにも書いていませんでした。</p></div></div>
+  <div class="talk r"><span class="who">星野</span><div class="say"><p>追加しておいてください。どうしてもそこをためらう保守的な人が多い。デジタルは戻しやすいんだけどねえ。</p></div></div>
+  <div class="knot"><b>見えてきたこと：</b>前に進めるのは、戻れるから。</div>
+
+  <figure>
+    <img src="https://picture.digiterior.net/neurath-ship-nago.jpg" alt="夜の名護の海に浮かぶ、帆柱のある船とガラスボート" width="2047" height="928" loading="lazy">
+    <figcaption>ノイラートの舟のイメージに、と送ってくれた写真。名護のビーチで、船底がガラスになっていて海の底が見える。</figcaption>
+  </figure>
+
+  <h2><small>七</small>綻びを繕う</h2>
+  <div class="talk r"><span class="who">星野</span><div class="say"><p>note のリンクが dunksoft.jp のままで、実体がなかった。……note アプリの中は、リンクがおかしなものもあるかもしれない。大事そうなものは notes にリライトしていくのでもいい。たとえば「未来を変えた瞬間のふりかえり③」。自分で投稿しているはずなのに、なんか読みにくい。リズム？</p></div></div>
+  <div class="talk c"><span class="who">Claude</span><div class="say"><p>読みにくさは、中身より器と順番のほうにあると思います。見出しの段がそろっていない。時間が前後する。いちばん良い結び ── ニーモニックが記憶の女神の名前だったこと ── が、タイトルに出ていない。本文の言葉はそのままに、章立てと順番だけを組み直してみます。</p></div></div>
+  <div class="talk r"><span class="who">星野</span><div class="say"><p>読みやすくなりました。MNEMONIC、単語の数も少なく、文字数も少ないところからスタートして、とんでもない速度で扱う文字数も増えている。</p></div></div>
+  <div class="knot"><b>見えてきたこと：</b>綻びは、全体がつながってきたから目に入る。<a href="html-notes-mnemonic">誰も見ていない場所</a>は、こうして notes に移った。</div>
+
+  <h2><small>八</small>頻出語と、辞書と、SPARK</h2>
+  <div class="talk r"><span class="who">星野</span><div class="say"><p>notes が溜まってくると、どんなフレーズが多いのか見てみたい。辞書のように高頻出の単語の説明を書いてリンクを貼る、みたいなことも夢想する。そこから次の SPARK を探す？　収束する方向は面白くないのか？　拡散すれば SPARK になる？　時間経過で変わったりするのかな。</p></div></div>
+  <div class="talk c"><span class="who">Claude</span><div class="say">
+    <p>68本、約15万字を数えました。どの時期にもあるのは、場所・記録・記憶・時間の四本柱。6〜7月は認証・技術・意味・思想が多く、11月からは勝手口・玄関・案内・景色が増えています。いちばん面白いのは、記憶が減って、記録が増えていること。人の中の記憶を説明する時期から、場所と人を書き残す時期へ。</p>
+    <p>辞書は、実はもうあります。24字の漢字の索引です。ただ、いちばん多い「場所」と「記録」が入っていない。頻度を数えるのは収束の道具です。SPARK は、よく使うのにまだ同じページで出会っていない言葉の組み合わせのほうにあると思います。</p>
+  </div></div>
+  <div class="talk r"><span class="who">星野</span><div class="say"><p>そう、漢字は辞書になってますよね。そこが notes と picture を簡単に結合する。なので辞書に足しましょう。統計は、頻繁にやっても縛られると面白くならない気がする。SPARK も偶発が大事なので、まだ大丈夫。</p></div></div>
+  <div class="talk c"><span class="who">Claude</span><div class="say"><p>録・場・問・門・名の5字を足し、どの字からも同じ一字を持つ写真へ行けるようにしました。足した直後の点検で、本文の段落に辞書のリンクが7月から付いていなかったことも見つかり、直しています。</p></div></div>
+  <div class="knot"><b>見えてきたこと：</b>数えるのは、ほどほどに。漢字の辞書が、コラムと写真をつなぐ蝶番になる。</div>
+
+  <h2><small>九</small>行った場所の地図</h2>
+  <div class="talk r"><span class="who">星野</span><div class="say"><p>場所については、自分なりの「行った場所の地図」があって、そこをクリックするとコラムが読めたり、写真が出てくるのはアリかなと。全体を眺められるのがまず第一なので、地域単位でお願いします。地図が育つ ＝ コラムが増える ＝ 行く機会が増える ＝ 会いたい人が増える。勝手口も増える。</p></div></div>
+  <div class="talk c"><span class="who">Claude</span><div class="say"><p>19か所にピンを立てました。沖縄のピンを押すと、コラム7本と写真56枚が並びます。公開してから本番で開いたら、地図の配信元が鍵なしでは映らなくなっていたので、OpenStreetMap に替えました。手元では見えなかった綻びです。</p></div></div>
+
+  <figure>
+    <img src="https://picture.digiterior.net/chizu-okinawa-20261203.jpg" alt="行った場所の地図。沖縄のピンが金色に光り、右側に沖縄のコラムが写真付きで並んでいる" width="1600" height="905" loading="lazy">
+    <figcaption><a href="chizu?where=沖">行った場所の地図</a>。沖縄のピンを押したところ。</figcaption>
+  </figure>
+
+  <div class="talk r"><span class="who">星野</span><div class="say"><p>場所と写真とコラムと、そこに人や蝶や花や物語がつながって、かなりカラフルです。入口、入り方が、昨日からだいぶ次元の違うレベルに広がりました。こういうサイトを作りたい Creator は増えると思います。なので広めるのと、さらに次の場所を探してアップしていきましょう。</p></div></div>
+
+  <h2><small>結</small>この対話から見えてきたこと</h2>
+  <dl class="found">
+    <dt>ノイラートの舟</dt><dd>港に戻らず、海の上で一枚ずつ組み直す。全体は緩く大きく、細部はだんだん細かく。</dd>
+    <dt>玄関・廊下・書庫</dt><dd>重なりは、張り替えてみて初めて見える。見えたら、片方を細くする。</dd>
+    <dt>できた、のすぐ後に</dt><dd>喜びと点検を切り分ける。ためらわずに「これも」と言える相手がいる。</dd>
+    <dt>戻れるから、進める</dt><dd>小さく変えて、すぐ点検し、記録する。最後は、実物を見た人の目で確かめる。</dd>
+    <dt>漢字の辞書</dt><dd>一字が、コラムと写真と場所をつなぐ蝶番になる。</dd>
+    <dt>勝手口</dt><dd>入口は増やしていい。地図が育つと、会いたい人も増える。</dd>
+  </dl>
+
+  <div class="spark">
+    <p><b>玄関は一つでいい。勝手口は、人の数だけあっていい。</b></p>
+    <p>One front door is enough. The back doors can be as many as there are people.</p>
+  </div>
+
+  <p>── 2026年12月2日〜3日、Claude.ai との対話より</p>
+  <p>Love your life, love your time®</p>
+
+  <div class="links">
+    考え方のまとめ：<a href="html-notes-neurath">ノイラートの舟 ── サイトを止めずに、一枚ずつ組み直す</a><br>
+    対話篇の第一作：<a href="https://note.com/roberto_hoshino/n/nb5b341ea7fb6" target="_blank" rel="noopener">リブランディングへの対話 ── Smart Life Styles 誕生まで（2026年2月24日）</a><br>
+    今回生まれたもの：<a href="https://picture.digiterior.net/">picture</a> ／ <a href="./">notes 一覧</a> ／ <a href="sakuin.html">索引</a> ／ <a href="chizu">行った場所の地図</a>
+  </div>
+
+  <footer>Re-Created with Claude.ai ／ Digiterior Studio ／ 文：星野晃一郎 × Claude.ai ／ <a href="./">notes</a></footer>
+</main>
+<script src="lexicon-link.js" defer></script>
+</body>
+</html>
