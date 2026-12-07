@@ -1,0 +1,37 @@
+# .github/workflows/build-static-list.yml
+# notes-index.json が変わったら、静的な一覧（ichiran.html）と sitemap.xml を書き出す
+# 写真は picture.digiterior.net/picture-index.json から取り込む（毎朝も自動で更新）
+name: 静的一覧 ichiran.html 自動生成
+
+on:
+  push:
+    paths:
+      - "notes-index.json"
+      - "build_static_list.py"
+  schedule:
+    - cron: "17 21 * * *"   # 毎朝 6:17（日本時間）に写真の追加分を取り込む
+  workflow_dispatch: {}      # 手動実行ボタン
+
+jobs:
+  build-static-list:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 一覧と sitemap を書き出す
+        run: python3 build_static_list.py
+
+      - name: 変更があればコミット
+        run: |
+          git config user.name  "index-bot 星C"
+          git config user.email "actions@users.noreply.github.com"
+          git add ichiran.html sitemap.xml
+          git diff --cached --quiet || git commit -m "auto: ichiran.html・sitemap.xml 自動更新 [index-bot]"
+          git pull --rebase || true
+          git push || echo "::warning::並行更新のためスキップ。次回の実行で更新されます"
