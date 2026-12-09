@@ -179,6 +179,8 @@
     flex-wrap: wrap;
   }
 
+  .card-no { font-weight: 600; letter-spacing: .06em; color: var(--text); }
+
   .card-where {
     font-size: 13px;
   }
@@ -273,6 +275,7 @@
     <button class="cat-btn btn-町 active" data-cat="町" onclick="toggleFilter('町')">町</button>
     <button class="btn-all" onclick="resetFilter()">すべて</button>
     <input class="search" id="q" type="search" placeholder="言葉・漢字でさがす" oninput="render()">
+    <button class="btn-all" id="sortBtn" onclick="toggleSort()" title="並べ替え">新しい順 ↓</button>
     <span class="count" id="count"></span>
     <a href="chizu" style="margin-left:auto;font-size:12px;letter-spacing:.12em;color:#8a8680;text-decoration:none;white-space:nowrap;align-self:center">行った場所の地図 →</a>
     <a href="map.html" style="font-size:12px;letter-spacing:.12em;color:#8a8680;text-decoration:none;white-space:nowrap;align-self:center">全図 NEURAL-MAP →</a>
@@ -295,6 +298,7 @@ const PIC = 'https://picture.digiterior.net/';
 let allNotes = [];
 let activeFilters = new Set(['認','市','語','町']);
 let place = '';   // 場所の一字、または「旅」「手向」
+let sortAsc = false;   // false: 新しい順 ／ true: 番号順（No.001から）
 
 const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -302,7 +306,7 @@ async function init() {
   try {
     const res = await fetch('./notes-index.json', { cache: 'no-cache' });
     allNotes = await res.json();
-    allNotes.sort((a, b) => (b.created || '').localeCompare(a.created || ''));
+    sortNotes();
     buildPlaces();
     applyUrlFilter();
     render();
@@ -379,18 +383,33 @@ function render() {
     const thumb = n.picture
       ? `<img class="card-thumb" loading="lazy" src="${PIC + encodeURIComponent(n.picture)}" alt="">`
       : `<div class="card-tile tile-${n.category[0]}" aria-hidden="true"><b>${esc(kw[0] || n.category[0])}</b><span>${esc(kw.slice(1, 4).join(''))}</span></div>`;
+    const no = n.no ? `<span class="card-no">No.${String(n.no).padStart(3, '0')}</span>` : '';
     const coined = n.coined ? `<div class="coined-badge">${esc(n.coined)}</div>` : '';
     const keywords = n.keywords ? `<div class="card-keywords">${esc(n.keywords.split('').join(' '))}</div>` : '';
     html += `<a class="card" href="./${encodeURI(n.file)}">
       ${thumb}
       <div class="card-cats">${dots}</div>
       <div class="card-title">${esc(n.title)}</div>
-      <div class="card-meta">${where}<span>${esc(n.created || '')}</span>${series}</div>
+      <div class="card-meta">${no}${where}<span>${esc(n.created || '')}</span>${series}</div>
       ${keywords}
       ${coined}
     </a>`;
   });
   grid.innerHTML = html;
+}
+
+function sortNotes() {
+  const key = n => (n.no ? String(n.no).padStart(5, '0') : '') ;
+  allNotes.sort((a, b) => {
+    const d = (a.created || '').localeCompare(b.created || '') || key(a).localeCompare(key(b));
+    return sortAsc ? d : -d;
+  });
+}
+
+function toggleSort() {
+  sortAsc = !sortAsc;
+  document.getElementById('sortBtn').textContent = sortAsc ? '番号順 ↑' : '新しい順 ↓';
+  sortNotes(); render();
 }
 
 function toggleFilter(cat) {

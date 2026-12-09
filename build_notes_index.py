@@ -80,10 +80,14 @@ def main():
     indexed = {n["file"] for n in notes}
     for f in sorted(indexed - disk):
         report.append(f"⚠ ファイルが見当たらない: {f}（削除済み？ GitHub履歴がアーカイブ）")
+    next_no = max([n.get("no", 0) for n in notes] + [0]) + 1
     for f in sorted(disk - indexed):
         stub = {"file": f, "title": html_title(f), "created": today(),
                 "updated": today(), "category": "", "author": "星C",
                 "where": "東", "keywords": "", "coined": "", "picture": ""}
+        # 通し番号（No.）：html-notes-* の新規ノートにだけ次の番号を振る
+        if f.startswith("html-notes-"):
+            stub["no"] = next_no; next_no += 1
         notes.append(stub); changed = True
         report.append(f"＋ 新規ファイルを雛形登録: {f} —「{stub['title']}」"
                       f"（category/keywords は星Cが記入）")

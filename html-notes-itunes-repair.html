@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曲はあった。住所が違っていた ── iTunesで再生できない曲を探した午後 | notes.digiterior.net</title>
+<meta name="description" content="iTunes（Windows）で、シャッフルすると再生できない曲が混じる・同期が途中で止まる。原因を切り分けて410曲を取り戻すまでを、Claudeとの対話形式でまとめました。">
+<style>
+  :root{
+    --ai:#1A237E;      /* 神田祭の藍 */
+    --kin:#F9A825;     /* 柳森神社の薔薇／網の金 */
+    --glass:#1B6B5A;   /* ヴェネツィアのガラス */
+    --zoge:#E8E0D0;    /* マッコウクジラの象牙 */
+    --ink:#2b2b2b;
+    --mute:#6b6b6b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--zoge); color:var(--ink);
+    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    line-height:1.9; font-size:16px;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:48px 22px 80px}
+  header{border-bottom:2px solid var(--ai); padding-bottom:20px; margin-bottom:32px}
+  .series{font-size:13px; letter-spacing:.12em; color:var(--glass); margin:0 0 10px}
+  h1{margin:0; color:var(--ai); line-height:1.4}
+  h1 .en{display:block; font-size:22px; font-weight:600; letter-spacing:.01em}
+  h1 .ja{display:block; font-size:26px; margin-top:6px}
+  h1 .sub{display:block; font-size:16px; font-weight:400; color:var(--mute); margin-top:6px}
+  .meta{font-size:13px; color:var(--mute); margin-top:14px}
+  h2{color:var(--ai); font-size:19px; margin:44px 0 14px; padding-left:12px; border-left:4px solid var(--ai)}
+  p{margin:0 0 1em}
+  .lead{background:#fff; padding:20px 22px; border-radius:6px}
+
+  /* 対話 */
+  .talk{margin:0 0 14px; display:flex; gap:12px; align-items:flex-start}
+  .who{flex:0 0 74px; font-size:12px; font-weight:700; letter-spacing:.06em; padding-top:12px; text-align:right}
+  .bubble{flex:1; background:#fff; padding:12px 16px; border-radius:6px; border-left:4px solid}
+  .r .who{color:var(--ai)}    .r .bubble{border-color:var(--ai)}
+  .c .who{color:var(--glass)} .c .bubble{border-color:var(--glass)}
+  .bubble p:last-child{margin-bottom:0}
+  .bubble ul,.bubble ol{margin:.3em 0 .6em; padding-left:1.3em}
+  .bubble li{margin:.15em 0}
+
+  code{font-family:Consolas,"Courier New",monospace; font-size:.9em; background:#f2eee6; padding:1px 5px; border-radius:3px}
+  pre{background:#1f2433; color:#eef; padding:14px 16px; border-radius:6px; overflow-x:auto; font-size:13px; line-height:1.6; margin:.6em 0}
+  pre code{background:none; padding:0; color:inherit}
+
+  .note{font-size:13px; color:var(--mute)}
+  .path{display:block; font-family:Consolas,monospace; font-size:13px; background:#f2eee6; padding:6px 10px; border-radius:4px; margin:4px 0; word-break:break-all}
+  .path b{color:var(--ai)}
+
+  /* 要点（金は一箇所だけ） */
+  .key{background:#fff; border:2px solid var(--kin); border-radius:8px; padding:18px 20px; margin:26px 0}
+  .key strong{color:var(--ai)}
+
+  table{border-collapse:collapse; width:100%; margin:.6em 0 1em; background:#fff; font-size:14px}
+  th,td{border:1px solid #d8d0c0; padding:8px 10px; text-align:left; vertical-align:top}
+  th{background:var(--ai); color:var(--zoge); font-weight:600}
+
+  .check{background:#fff; border-radius:6px; padding:18px 22px}
+  .check ol{margin:0; padding-left:1.4em}
+  .check li{margin:.4em 0}
+
+  .spark{text-align:center; margin:52px 0 20px; color:var(--ai)}
+  .spark .en{font-size:18px; font-style:italic}
+  .spark .ja{font-size:22px; font-weight:700; margin-top:6px}
+
+  footer{margin-top:48px; padding-top:18px; border-top:1px solid #cfc6b4; font-size:13px; color:var(--mute); text-align:center}
+  footer .tag{color:var(--ai); letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="series">html-notes ／ デジタルの困りごと</p>
+  <h1>
+    <span class="en">The song was there. The address was not.</span>
+    <span class="ja">曲はあった。住所が違っていた</span>
+    <span class="sub">── iTunesで再生できない曲を探した午後</span>
+  </h1>
+  <p class="meta">2026年12月9日 ／ 星野晃一郎 × Claude ／ 対話形式</p>
+</header>
+
+<div class="lead">
+  <p>iTunesには、Mac時代から集めてきた曲が全部入っている。それなのに、曲でシャッフルするとあちこちで「再生できない」が混じる。iPhoneとの同期も途中で止まる。しかも少しずつ増えている気がする。</p>
+  <p>エラーの正体を突き止めて410曲を取り戻すまでの午後を、Claudeとのやり取りのまま残しておきます。同じ症状で困っている人の手がかりになればうれしいです。</p>
+  <p class="note">環境：Windows ノートPC ／ iTunes（Windows版） ／ ライブラリは OneDrive の中（E:ドライブ） ／ iPhoneとはWi-Fiまたはケーブルで同期</p>
+</div>
+
+<h2>1. どこから調べるか</h2>
+
+<div class="talk r"><div class="who">ロベルト</div><div class="bubble">
+  <p>iTunesに楽曲は全部入っていますが、ところどころ再生できない曲が増えていて、シャッフルするとあちこちで止まります。同期も途中で止まるので、何かしらエラーがあるようです。どう調べればいいですか？</p>
+</div></div>
+
+<div class="talk c"><div class="who">Claude</div><div class="bubble">
+  <p>原因はほぼ3つに分かれます。<strong>ファイルが見つからない</strong>、<strong>再生する権利がない</strong>（保護された曲・Apple Musicの曲）、<strong>ファイルが壊れている</strong>。まず曲の左側の印を見てください。</p>
+  <ul>
+    <li><b>「!」マーク</b> … ライブラリには載っているのに、実体のファイルが見つからない</li>
+    <li><b>グレー・雲マーク</b> … クラウドにしかない、またはApple Musicの契約が必要な曲</li>
+    <li><b>「このコンピュータを認証」と出る</b> … 昔のiTunes Storeで買った保護された曲</li>
+  </ul>
+  <p>列の見出しを右クリックして「種類」「iCloud状況」「場所」を出すと、まとめて見分けられます。</p>
+</div></div>
+
+<h2>2. 寄り道：サインインできない？</h2>
+
+<div class="talk r"><div class="who">ロベルト</div><div class="bubble">
+  <p>サインインしようとしたら「Apple Accountサーバへの接続中にエラーが起きました」。これはサーバー側？</p>
+</div></div>
+
+<div class="talk c"><div class="who">Claude</div><div class="bubble">
+  <p>まずAppleの<b>システム状況ページ</b>（apple.com/jp/support/systemstatus）を見てください。ブラウザで account.apple.com に入れるかどうかも、切り分けに役立ちます。</p>
+</div></div>
+
+<div class="talk r"><div class="who">ロベルト</div><div class="bubble">
+  <p>App Storeが赤の「機能停止」。今朝9:37から続いていて、Appleが調査中だそうです。Apple Accountは緑。</p>
+</div></div>
+
+<div class="talk c"><div class="who">Claude</div><div class="bubble">
+  <p>iTunesのサインインはStore側のサーバーを通るので、これが原因です。直るまでは何度試しても同じなので、待ちましょう。ただ、<b>曲が再生できないのは今日より前から</b>なので、そちらは別の原因です。サインインがなくてもできる調査を進めます。</p>
+</div></div>
+
+<h2>3. 見つからない曲を書き出す</h2>
+
+<div class="talk c"><div class="who">Claude</div><div class="bubble">
+  <p>PowerShellに貼り付けて実行すると、「ファイルが見つからない曲」の一覧がデスクトップにできます。</p>
+<pre><code>$it = New-Object -ComObject iTunes.Application
+$list = $it.LibraryPlaylist.Tracks | ? { $_.Kind -eq 1 -and -not $_.Location } | % { "$($_.Artist) - $($_.Album) - $($_.Name)" }
+$list | Out-File "$env:USERPROFILE\Desktop\missing.txt" -Encoding utf8
+"見つからない曲: $($list.Count) 件"</code></pre>
+</div></div>
+
+<div class="talk r"><div class="who">ロベルト</div><div class="bubble">
+  <p>デスクトップがOneDriveと同期しているので、ファイルは <code>C:\Users\（ユーザー名）\Desktop</code> の方にありました（＾＾）。410曲です。</p>
+</div></div>
+
+<div class="talk c"><div class="who">Claude</div><div class="bubble">
+  <p>1曲ずつではなく、<b>アルバム単位でまとまって</b>抜けているのが特徴ですね。Eagles、Isley Brothersの「Grand Slam」、大滝詠一の「Best Always」、大貫妙子の「Library」、それにご自分で録音したラジオ番組。ファイルがどこかに残っていないか、PC全体を探してみましょう。</p>
+<pre><code>Get-PSDrive -PSProvider FileSystem | % {
+  Get-ChildItem $_.Root -Recurse -File -Include '*Lyin*','*ナイアガラ・ムーン*','*Hurry Up and Wait*' -ErrorAction SilentlyContinue
+} | Select-Object FullName | Out-File "$env:USERPROFILE\Desktop\found.txt" -Encoding utf8
+"完了"</code></pre>
+  <p class="note">※最初はスペースを含む検索語を引用符で囲み忘れ、「引数 'Up' を受け入れる位置指定パラメーターが見つかりません」というエラーになりました。検索語は <code>'…'</code> で囲むのが安全です。</p>
+</div></div>
+
+<div class="talk r"><div class="who">ロベルト</div><div class="bubble">
+  <p>出ました。<code>E:\OneDrive\ミュージック\iTunes\iTunes Media</code> の中にたくさん。</p>
+</div></div>
+
+<div class="talk c"><div class="who">Claude</div><div class="bubble">
+  <p>大事な発見です。<b>見つからないはずのアルバムのファイルが、ちゃんとそこにあります</b>。曲は消えていません。iTunesが覚えている場所と、実際の場所がずれているだけのようです。</p>
+</div></div>
+
+<h2>4. OneDriveと同期のあいだで</h2>
+
+<div class="talk c"><div class="who">Claude</div><div class="bubble">
+  <p>ライブラリがOneDriveの中にあると、ファイルが<b>名前だけで中身はクラウドにある状態</b>（オンラインのみ）になることがあります。<code>E:\OneDrive\ミュージック</code> を右クリックして<b>「このデバイス上に常に保持する」</b>を選んでください。</p>
+</div></div>
+
+<div class="talk r"><div class="who">ロベルト</div><div class="bubble">
+  <p>43,807個の項目に適用中……結構ローカルに残っていなかったです。iTunes Libraryも同期中らしいです。</p>
+</div></div>
+
+<div class="talk c"><div class="who">Claude</div><div class="bubble">
+  <p>それなら、<b>OneDriveの同期が終わるまでiTunesは閉じておいてください</b>。<code>iTunes Library.itl</code> はiTunesが開いているあいだずっと書き換えられていて、同時に同期されると壊れたり、競合コピーができたりします。</p>
+</div></div>
+
+<div class="talk r"><div class="who">ロベルト</div><div class="bubble">
+  <p>閉じようとしたら「1つ以上のアプリケーションがiTunesスクリプティングインターフェイスを使用中です」と出ました。</p>
+</div></div>
+
+<div class="talk c"><div class="who">Claude</div><div class="bubble">
+  <p>さっきのPowerShellがiTunesにつながったままなんです。「終了」で大丈夫。つながりを切ってから普通に終了します。</p>
+</div></div>
+
+<div class="talk c"><div class="who">Claude</div><div class="bubble">
+  <p>ついでに、設定 → システム → 記憶域 → ストレージ センサーの「ローカルで使用可能なクラウド コンテンツ」も見てください。しばらく開かないファイルを自動でオンラインのみに戻す設定です。</p>
+</div></div>
+
+<div class="talk r"><div class="who">ロベルト</div><div class="bubble">
+  <p>「しない」になってました。</p>
+</div></div>
+
+<h2>5. 仮説が外れて、本当の原因へ</h2>
+
+<div class="talk r"><div class="who">ロベルト</div><div class="bubble">
+  <p>ダウンロードが終わったのでスクリプトをもう一度。……410件のままです。</p>
+</div></div>
+
+<div class="talk c"><div class="who">Claude</div><div class="bubble">
+  <p>ということは、原因は「中身がクラウドにあったこと」ではありませんでした。私の見立ては外れです。でもおかげで切り分けができました。<b>場所のずれ</b>が本命です。「!」の曲を右クリック →「曲の情報」→「ファイル」タブの「場所」を見てください。</p>
+</div></div>
+
+<div class="talk r"><div class="who">ロベルト</div><div class="bubble">
+  <p>情報は</p>
+  <span class="path">…\iTunes Media\Music\<b>Eagles</b>\Their Greatest Hits 1971-1975</span>
+  <p>探した先は</p>
+  <span class="path">…\iTunes Media\Music\<b>The Eagles</b>\Their Greatest Hits 1971-1975</span>
+  <p>「The」があるかないか？</p>
+</div></div>
+
+<div class="talk c"><div class="who">Claude</div><div class="bubble">
+  <p>そこです。iTunesの<b>「iTunes Media フォルダを整理」</b>がオンだと、アーティスト名が変わったとき、iTunesがフォルダごとファイルを動かそうとします。</p>
+  <ol>
+    <li>アーティスト名が「The Eagles」から「Eagles」に変わる（手で直したか、Appleのデータで書き換わったか）</li>
+    <li>iTunesは記録上の場所を <code>Eagles\</code> に書き換える</li>
+    <li>ところがOneDriveがファイルをつかんでいたり、中身がクラウドにしかなかったりして、実際の移動は失敗する</li>
+    <li>記録と実物がずれて「!」になる</li>
+  </ol>
+  <p>一覧に「アイズレー・ブラザーズ」（フォルダは Isley Brothers）や「イーグルス」が並んでいたのも、表記がカタカナに変わった曲だったからです。</p>
+</div></div>
+
+<div class="key">
+  <p><strong>まずやること：</strong>「編集 → 環境設定 → 詳細」で<strong>「iTunes Media フォルダを整理」のチェックを外す</strong>。</p>
+  <p style="margin:0">これから曲名やアーティスト名を整理し直すなら、なおさらです。チェックを外しておけば、タグを変えてもファイルは動きません。</p>
+</div>
+
+<h2>6. 直し方：アルバムごとに一回</h2>
+
+<div class="talk c"><div class="who">Claude</div><div class="bubble">
+  <ol>
+    <li>「!」の曲をダブルクリック →「検索」</li>
+    <li>実際にファイルがあるフォルダ（The Eagles、Isley Brothers、Compilations…）でファイルを選ぶ</li>
+    <li>「同じ場所で見つからないファイルを探しますか？」→「ファイルを検索」</li>
+  </ol>
+  <p>同じフォルダの残りの曲は、iTunesがまとめて見つけてくれます。410曲あっても、作業はアルバムの数だけで済みます。</p>
+</div></div>
+
+<div class="talk r"><div class="who">ロベルト</div><div class="bubble">
+  <p>残りはこれで整理できたようです。シャッフルして曲がかからないことは無くなりました。</p>
+</div></div>
+
+<h2>7. 残った小さな疑問</h2>
+
+<div class="talk r"><div class="who">ロベルト</div><div class="bubble">
+  <p>エラーが出ているのはクラウドにアップできない？　重複は消してもいい？</p>
+</div></div>
+
+<div class="talk c"><div class="who">Claude</div><div class="bubble">
+  <p><b>iCloud状況の「エラー」</b>は、iCloudミュージックライブラリに上げられなかったという意味で、PCでの再生やiPhoneへの同期には影響しません。2時間のラジオ録音のように大きすぎる・長すぎるファイルや、障害中に失敗したものがよくあります。</p>
+  <p><b>重複</b>は消して大丈夫ですが、次の順で。</p>
+  <ul>
+    <li>先に <code>iTunes Library.itl</code> をコピーしてバックアップ</li>
+    <li>Shiftを押しながら「ファイル → ライブラリ → <b>完全に一致する項目を表示</b>」（普通の表示は曲名だけで判定するので、別バージョンや別アルバムの同じ曲まで重複扱いになる）</li>
+    <li>削除のときは最初は「ファイルを残す」を選ぶ（2つの項目が同じファイルを指していることがある）</li>
+  </ul>
+</div></div>
+
+<div class="talk r"><div class="who">ロベルト</div><div class="bubble">
+  <p>音楽データは小さいし、iPhoneもノートPCもクラウドも相当空きがあるので、いったん忘れましょう。</p>
+</div></div>
+
+<h2>同じ症状の人へ：チェックリスト</h2>
+
+<div class="check">
+<ol>
+  <li><b>印を見る</b> … 「!」なら場所の問題、雲・グレーならクラウドや権利の問題</li>
+  <li><b>サインインエラーは状況ページで確かめる</b> … Apple側の障害なら待つだけ</li>
+  <li><b>見つからない曲を書き出す</b> … 件数と、アルバムに偏っているかを見る</li>
+  <li><b>ファイルを探す</b> … 見つかれば「消えた」のではなく「場所がずれた」</li>
+  <li><b>OneDriveの中に置いているなら「このデバイス上に常に保持する」</b>。同期中はiTunesを開かない</li>
+  <li><b>「曲の情報 → ファイル → 場所」と実物のパスを比べる</b> … The の有無、カタカナ化などの差を探す</li>
+  <li><b>「iTunes Media フォルダを整理」をオフにする</b></li>
+  <li><b>アルバムごとに「検索」で一曲指定</b> → 残りはiTunesが見つける</li>
+  <li><b>直したあと最初の同期はケーブルで</b>。通ったらWi-Fi同期に戻してよい</li>
+</ol>
+</div>
+
+<div class="spark">
+  <div class="en">Nothing was lost. Only the address had moved.</div>
+  <div class="ja">何も失われていなかった。住所が動いていただけだった。</div>
+</div>
+
+<footer>
+  <p>Digiterior Studio ／ 星野晃一郎 × Claude</p>
+  <p class="tag">Love your life, love your time®</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -9,7 +9,8 @@
     "where": "東",
     "keywords": "話舟門場録",
     "coined": "玄関は一つでいい。勝手口は、人の数だけあっていい",
-    "picture": "toyosu-park-shadows-20261203.jpg"
+    "picture": "toyosu-park-shadows-20261203.jpg",
+    "no": 71
   },
   {
     "file": "html-notes-neurath.html",
@@ -21,7 +22,8 @@
     "where": "東",
     "keywords": "舟板組改隙",
     "coined": "舟は、港に戻らずに組み直す",
-    "picture": "neurath-ship-nago.jpg"
+    "picture": "neurath-ship-nago.jpg",
+    "no": 70
   },
   {
     "file": "html-notes-one-point.html",
@@ -34,7 +36,8 @@
     "keywords": "球風積点",
     "coined": "1ポイントの積み重ね",
     "picture": "tennis-01.jpg",
-    "series": "旅"
+    "series": "旅",
+    "no": 69
   },
   {
     "file": "html-notes-sefa-utaki-closed.html",
@@ -47,7 +50,8 @@
     "keywords": "聖閉工確",
     "coined": "行く前に確かめる",
     "picture": "okinawa-45.jpg",
-    "series": "旅"
+    "series": "旅",
+    "no": 68
   },
   {
     "file": "html-notes-keisei-gate.html",
@@ -60,7 +64,8 @@
     "keywords": "門継咖蝶",
     "coined": "世を継ぐ門",
     "picture": "okinawa-28.jpg",
-    "series": "旅"
+    "series": "旅",
+    "no": 66
   },
   {
     "file": "html-notes-uza-terrace.html",
@@ -73,7 +78,8 @@
     "keywords": "糸泳月縁",
     "coined": "一段上の、同じ糸",
     "picture": "okinawa-47.jpg",
-    "series": "旅"
+    "series": "旅",
+    "no": 67
   },
   {
     "file": "html-notes-okinawa.html",
@@ -86,7 +92,8 @@
     "keywords": "城殿復列",
     "coined": "春の石垣から、秋の城へ",
     "picture": "okinawa-32.jpg",
-    "series": "旅"
+    "series": "旅",
+    "no": 64
   },
   {
     "file": "html-notes-day-after.html",
@@ -99,7 +106,8 @@
     "keywords": "蝶手花縁",
     "coined": "昨日の蝶が、今日は手の中に",
     "picture": "okinawa-39.jpg",
-    "series": "旅"
+    "series": "旅",
+    "no": 65
   },
   {
     "file": "html-notes-end-is-start2.html",
@@ -112,7 +120,8 @@
     "keywords": "終始逢縁",
     "coined": "Endは、次のStart",
     "picture": "okinawa-14.jpg",
-    "series": "旅"
+    "series": "旅",
+    "no": 63
   },
   {
     "file": "html-notes-toward-the-sea.html",
@@ -125,7 +134,8 @@
     "keywords": "海道発蝶",
     "coined": "予定がないから、道は海へ曲がった",
     "picture": "okinawa-00.jpg",
-    "series": "旅"
+    "series": "旅",
+    "no": 62
   },
   {
     "file": "html-notes-the-line-i-didnt-walk.html",
@@ -137,7 +147,8 @@
     "where": "東",
     "keywords": "線選喩師",
     "coined": "歩かなかった方の線",
-    "picture": "nihonbashi-01.jpg"
+    "picture": "nihonbashi-01.jpg",
+    "no": 61
   },
   {
     "file": "html-notes-460901.html",
@@ -149,7 +160,8 @@
     "where": "東",
     "keywords": "字話月積",
     "coined": "対話で書いた四十六万字",
-    "picture": ""
+    "picture": "",
+    "no": 59
   },
   {
     "file": "html-notes-both-sides.html",
@@ -161,7 +173,8 @@
     "where": "東",
     "keywords": "両立話楽",
     "coined": "両側に立つ",
-    "picture": ""
+    "picture": "",
+    "no": 60
   },
   {
     "file": "html-notes-lacollina.html",
@@ -174,7 +187,8 @@
     "keywords": "案菓型草雨",
     "coined": "観光案内に、勧められる場所はなかった",
     "picture": "lacollina-01.jpg",
-    "series": "旅"
+    "series": "旅",
+    "no": 53
   },
   {
     "file": "html-notes-keyhole.html",
@@ -187,7 +201,8 @@
     "keywords": "鍵墳石立",
     "coined": "鍵穴の上に立つ",
     "picture": "mori-shogunzuka-01.jpg",
-    "series": "旅"
+    "series": "旅",
+    "no": 54
   },
   {
     "file": "html-notes-home-a-day-early.html",
@@ -200,7 +215,8 @@
     "keywords": "余鹿城帰",
     "coined": "余白は、体力で払う",
     "picture": "nara-01.jpg",
-    "series": "旅"
+    "series": "旅",
+    "no": 55
   },
   {
     "file": "html-notes-nakagawa-bansho.html",
@@ -213,7 +229,8 @@
     "keywords": "番改川庭石",
     "coined": "誰も改めない番所",
     "picture": "koto-01.jpg",
-    "series": "旅"
+    "series": "旅",
+    "no": 56
   },
   {
     "file": "html-notes-map-grows-from-footsteps.html",
@@ -226,7 +243,8 @@
     "keywords": "図歩育道",
     "coined": "歩いた人が育てる地図",
     "picture": "omihachiman-03.jpg",
-    "series": "旅"
+    "series": "旅",
+    "no": 57
   },
   {
     "file": "silver-pass-map.html",
@@ -238,7 +256,8 @@
     "where": "東",
     "keywords": "路図老動",
     "coined": "",
-    "picture": ""
+    "picture": "",
+    "no": 58
   },
   {
     "file": "html-notes-re-creator.html",
@@ -251,7 +270,8 @@
     "keywords": "旅勝人色出",
     "coined": "当たり前のものはない。ここでしか出会えない人がいる",
     "picture": "okinawa-00b.jpg",
-    "series": "旅"
+    "series": "旅",
+    "no": 51
   },
   {
     "file": "html-notes-otobutai.html",
@@ -264,7 +284,8 @@
     "keywords": "舞席温手音",
     "coined": "覚えているのは、手配されていないもの",
     "picture": "otobutai-01.jpg",
-    "series": "旅"
+    "series": "旅",
+    "no": 52
   },
   {
     "file": "html-notes-back-door.html",
@@ -277,7 +298,8 @@
     "keywords": "勝門縁湖宿",
     "coined": "玄関は広告のため、勝手口は人のため",
     "picture": "shizugatake-01.jpg",
-    "series": "旅"
+    "series": "旅",
+    "no": 49
   },
   {
     "file": "html-notes-sunday-at-one.html",
@@ -290,7 +312,8 @@
     "keywords": "勝時案山縁",
     "coined": "勝手口は日曜の1時半に開く",
     "picture": "omihachiman-01.jpg",
-    "series": "旅"
+    "series": "旅",
+    "no": 50
   },
   {
     "file": "html-notes-hoeru-riyuu.html",
@@ -302,7 +325,8 @@
     "where": "東",
     "keywords": "吠盗守置",
     "coined": "盗むものを置かない",
-    "picture": ""
+    "picture": "",
+    "no": 48
   },
   {
     "file": "html-notes-second-door.html",
@@ -314,7 +338,8 @@
     "where": "東",
     "keywords": "扉再入",
     "coined": "二度目のドア",
-    "picture": ""
+    "picture": "",
+    "no": 47
   },
   {
     "file": "itchy-authentication.html",
@@ -326,7 +351,8 @@
     "where": "東",
     "keywords": "認暇刺返",
     "coined": "返されるべき暇",
-    "picture": "blinds-light-20261201.jpg"
+    "picture": "blinds-light-20261201.jpg",
+    "no": 45
   },
   {
     "file": "launcher-concept.html",
@@ -338,7 +364,8 @@
     "where": "東",
     "keywords": "門一入開",
     "coined": "玄関は一つでいい",
-    "picture": ""
+    "picture": "",
+    "no": 46
   },
   {
     "file": "html-notes-rainbow-toyosu.html",
@@ -350,7 +377,8 @@
     "where": "東",
     "keywords": "虹橋窓雨",
     "coined": "豊洲にかかった橋",
-    "picture": "rainbow-toyosu-20261013.jpg"
+    "picture": "rainbow-toyosu-20261013.jpg",
+    "no": 44
   },
   {
     "file": "html-notes-digital-re-creation.html",
@@ -362,7 +390,8 @@
     "where": "東",
     "keywords": "虎再創吠",
     "coined": "Digital Re-Creation",
-    "picture": "DIGITAL RE-Creation 2018-06-19.jpg"
+    "picture": "DIGITAL RE-Creation 2018-06-19.jpg",
+    "no": 43
   },
   {
     "file": "html-notes-koseki-hoshino.html",
@@ -375,7 +404,8 @@
     "keywords": "籍家筆継",
     "coined": "",
     "picture": "father-noma-dojo.jpg",
-    "series": "手向"
+    "series": "手向",
+    "no": 42
   },
   {
     "file": "html-notes-father-soichi.html",
@@ -388,7 +418,8 @@
     "keywords": "剣父床道継",
     "coined": "床から見ていたもの",
     "picture": "father-noma-dojo.jpg",
-    "series": "手向"
+    "series": "手向",
+    "no": 41
   },
   {
     "file": "sorai-no-hibi-spark-dialogues.html",
@@ -400,7 +431,8 @@
     "where": "東",
     "keywords": "雷話火対",
     "coined": "",
-    "picture": ""
+    "picture": "",
+    "no": 40
   },
   {
     "file": "html-notes-small-moves-vol25.html",
@@ -412,7 +444,8 @@
     "where": "東",
     "keywords": "移小繰捨",
     "coined": "小さな引っ越しの繰り返し",
-    "picture": ""
+    "picture": "",
+    "no": 39
   },
   {
     "file": "html-notes-mother-yoi.html",
@@ -425,7 +458,8 @@
     "keywords": "母送礼継",
     "coined": "見送った日の言葉",
     "picture": "NO RAIN-NO RAIBOWS 20231029.jpg",
-    "series": "手向"
+    "series": "手向",
+    "no": 38
   },
   {
     "file": "ito-kayak-tourism-concept.html",
@@ -437,7 +471,8 @@
     "where": "伊",
     "keywords": "海舟観釣",
     "coined": "",
-    "picture": ""
+    "picture": "",
+    "no": 37
   },
   {
     "file": "kayak-restart-note.html",
@@ -449,7 +484,8 @@
     "where": "伊",
     "keywords": "舟釣人売",
     "coined": "道具ではなく第一人者を売る",
-    "picture": ""
+    "picture": "",
+    "no": 36
   },
   {
     "file": "natsu-shukudai-2-mahiru-hoshizora.html",
@@ -461,7 +497,8 @@
     "where": "東",
     "keywords": "星昼問子",
     "coined": "",
-    "picture": ""
+    "picture": "",
+    "no": 35
   },
   {
     "file": "guide_kaigyo_jitsuroku_2026.html",
@@ -473,7 +510,8 @@
     "where": "東",
     "keywords": "開税届実",
     "coined": "",
-    "picture": ""
+    "picture": "",
+    "no": 34
   },
   {
     "file": "html-notes-aozora-auth.html",
@@ -485,7 +523,8 @@
     "where": "東",
     "keywords": "認証色記憶銀行",
     "coined": "slowness as a feature — 「間」も設計",
-    "picture": "Anthroslan202605.png"
+    "picture": "Anthroslan202605.png",
+    "no": 33
   },
   {
     "file": "neural-map-03-application-week.html",
@@ -497,7 +536,8 @@
     "where": "東",
     "keywords": "図応週記",
     "coined": "",
-    "picture": ""
+    "picture": "",
+    "no": 32
   },
   {
     "file": "KANRI_RecordFormat_v02.html",
@@ -509,7 +549,8 @@
     "where": "東",
     "keywords": "紙種主日色朱索註",
     "coined": "規約は紙一枚、寿命は四十年",
-    "picture": ""
+    "picture": "",
+    "no": 30
   },
   {
     "file": "reference-index.html",
@@ -521,7 +562,8 @@
     "where": "東",
     "keywords": "索八言反",
     "coined": "",
-    "picture": ""
+    "picture": "",
+    "no": 31
   },
   {
     "file": "resolution-carries-no-information.html",
@@ -533,7 +575,8 @@
     "where": "東",
     "keywords": "解像情報",
     "coined": "解像度に、情報はない",
-    "picture": ""
+    "picture": "",
+    "no": 29
   },
   {
     "file": "sakuin.html",
@@ -545,7 +588,8 @@
     "where": "東",
     "keywords": "索自読",
     "coined": "",
-    "picture": ""
+    "picture": "",
+    "no": 26
   },
   {
     "file": "KANRI_WhitePaper.html",
@@ -557,7 +601,8 @@
     "where": "東",
     "keywords": "誠網時管",
     "coined": "",
-    "picture": ""
+    "picture": "",
+    "no": 27
   },
   {
     "file": "partnership.html",
@@ -569,7 +614,8 @@
     "where": "東",
     "keywords": "知去共防",
     "coined": "組織の知は、人と共に去る",
-    "picture": ""
+    "picture": "",
+    "no": 28
   },
   {
     "file": "the-site-that-read-itself.html",
@@ -581,7 +627,8 @@
     "where": "東",
     "keywords": "究窮索相誠旅",
     "coined": "旅するRe-Creator",
-    "picture": ""
+    "picture": "",
+    "no": 23
   },
   {
     "file": "Keystone_WhitePaper_v01.html",
@@ -593,7 +640,8 @@
     "where": "東",
     "keywords": "色膜垣螺封楽",
     "coined": "更新され続けることが、生きている証明",
-    "picture": "recent_roses_july2026.jpg"
+    "picture": "recent_roses_july2026.jpg",
+    "no": 24
   },
   {
     "file": "KANRI_WhitePaper_v16.html",
@@ -605,7 +653,8 @@
     "where": "東",
     "keywords": "誠網時緩管流",
     "coined": "KANRI is not Control",
-    "picture": ""
+    "picture": "",
+    "no": 25
   },
   {
     "file": "neural-map-build-thread.html",
@@ -617,7 +666,8 @@
     "where": "東",
     "keywords": "図朝夢火湯泉SPARK",
     "coined": "終わり際の発火・一晩の発酵",
-    "picture": ""
+    "picture": "",
+    "no": 22
   },
   {
     "file": "play-worldcup-june13.html",
@@ -629,7 +679,8 @@
     "where": "東",
     "keywords": "杯遊働欧仏独問",
     "coined": "",
-    "picture": "200206 WC2002 Final YOKOHAMA.jpg"
+    "picture": "200206 WC2002 Final YOKOHAMA.jpg",
+    "no": 20
   },
   {
     "file": "cypher-city.html",
@@ -641,7 +692,8 @@
     "where": "長",
     "keywords": "古墳鍵石夢記",
     "coined": "",
-    "picture": "SHURI-JO OKINAWA2026.jpg"
+    "picture": "SHURI-JO OKINAWA2026.jpg",
+    "no": 21
   },
   {
     "file": "love-your-long-life.html",
@@ -653,7 +705,8 @@
     "where": "軽",
     "keywords": "野金長NODA久保タグライン",
     "coined": "Love your long life, love your long time!",
-    "picture": "MT FUJI20240108.jpg"
+    "picture": "MT FUJI20240108.jpg",
+    "no": 19
   },
   {
     "file": "neural-map-thread.html",
@@ -665,7 +718,8 @@
     "where": "東",
     "keywords": "図森酒碑藍花杯泉",
     "coined": "",
-    "picture": ""
+    "picture": "",
+    "no": 18
   },
   {
     "file": "html-notes-visionlayer0.html",
@@ -677,7 +731,8 @@
     "where": "東",
     "keywords": "視覚層VISIONhtml進化",
     "coined": "",
-    "picture": "Anthroslan202605.png"
+    "picture": "Anthroslan202605.png",
+    "no": 17
   },
   {
     "file": "hyakunin-spring.html",
@@ -689,7 +744,8 @@
     "where": "東",
     "keywords": "詩縦色品詞歌",
     "coined": "",
-    "picture": "DRAGON KENNNIJI-TEMPLE KYOTO 20240103.jpg"
+    "picture": "DRAGON KENNNIJI-TEMPLE KYOTO 20240103.jpg",
+    "no": 6
   },
   {
     "file": "choosing-a-question.html",
@@ -701,7 +757,8 @@
     "where": "東",
     "keywords": "働生問法政杯",
     "coined": "",
-    "picture": "TOKYO LIFE WORK BALANCE AWARD CEREMONY WITH TOKYO GOVERNER.jpg"
+    "picture": "TOKYO LIFE WORK BALANCE AWARD CEREMONY WITH TOKYO GOVERNER.jpg",
+    "no": 7
   },
   {
     "file": "dreaming-needs-an-output-format.html",
@@ -713,7 +770,8 @@
     "where": "東",
     "keywords": "夢祭西建完パ",
     "coined": "dreaming needs an output format",
-    "picture": "INDIGO FRESH COLOURFUL 20221028.jpg"
+    "picture": "INDIGO FRESH COLOURFUL 20221028.jpg",
+    "no": 8
   },
   {
     "file": "html-notes-paella-draft.html",
@@ -725,7 +783,8 @@
     "where": "東",
     "keywords": "祭防市薪米顔",
     "coined": "",
-    "picture": "paellas.jpg"
+    "picture": "paellas.jpg",
+    "no": 9
   },
   {
     "file": "chromakey-auth-peace.html",
@@ -737,7 +796,8 @@
     "where": "東",
     "keywords": "信連和学平federated",
     "coined": "",
-    "picture": "The Emperor's Enthronement Ceremony 2019-10-23.jpg"
+    "picture": "The Emperor's Enthronement Ceremony 2019-10-23.jpg",
+    "no": 10
   },
   {
     "file": "chromakey-auth-multilang.html",
@@ -749,7 +809,8 @@
     "where": "東",
     "keywords": "認分競技敬和",
     "coined": "",
-    "picture": "RAINBOWS above The Olympic Village 2021-07-27.jpg"
+    "picture": "RAINBOWS above The Olympic Village 2021-07-27.jpg",
+    "no": 11
   },
   {
     "file": "html-notes-indexsort.html",
@@ -761,7 +822,8 @@
     "where": "東",
     "keywords": "索順配技史蘇",
     "coined": "",
-    "picture": "MY ID OF IT HISTORY.jpg"
+    "picture": "MY ID OF IT HISTORY.jpg",
+    "no": 12
   },
   {
     "file": "html-notes-marketing.html",
@@ -773,7 +835,8 @@
     "where": "東",
     "keywords": "市場対話知恵物",
     "coined": "",
-    "picture": "KANDAFESTIVAL202505.jpg"
+    "picture": "KANDAFESTIVAL202505.jpg",
+    "no": 13
   },
   {
     "file": "html-notes-marketing-en.html",
@@ -797,7 +860,8 @@
     "where": "東",
     "keywords": "俯瞰全体narrative開発",
     "coined": "",
-    "picture": "NO RAIN-NO RAIBOWS 20231029.jpg"
+    "picture": "NO RAIN-NO RAIBOWS 20231029.jpg",
+    "no": 14
   },
   {
     "file": "linkedin_post.html",
@@ -809,7 +873,8 @@
     "where": "東",
     "keywords": "投稿LinkedIn凝縮",
     "coined": "",
-    "picture": "MYROSES.jpg"
+    "picture": "MYROSES.jpg",
+    "no": 15
   },
   {
     "file": "html-notes-authentication.html",
@@ -822,7 +887,8 @@
     "keywords": "継叡老壁信悼QR統合",
     "coined": "",
     "picture": "roses 20260529.png",
-    "series": "手向"
+    "series": "手向",
+    "no": 5
   },
   {
     "file": "html-notes-mnemonic.html",
@@ -834,7 +900,8 @@
     "where": "東",
     "keywords": "憶起機名",
     "coined": "目に見えない場所に、ちゃんと名前がついていた",
-    "picture": ""
+    "picture": "",
+    "no": 4
   },
   {
     "file": "vision.html",
@@ -846,7 +913,8 @@
     "where": "東",
     "keywords": "視覚層VISION成長",
     "coined": "",
-    "picture": "Anthroslan202605.png"
+    "picture": "Anthroslan202605.png",
+    "no": 3
   },
   {
     "file": "takt_patent_1996.html",
@@ -858,7 +926,8 @@
     "where": "新",
     "keywords": "建特許TAKT大成歴",
     "coined": "",
-    "picture": "MY ID OF IT HISTORY.jpg"
+    "picture": "MY ID OF IT HISTORY.jpg",
+    "no": 1
   },
   {
     "file": "add-notes.html",
@@ -949,12 +1018,13 @@
     "title": "ポイ活 ── 貯めるポイントと、拾うポイ｜html-notes",
     "created": "2026-12-07",
     "updated": "2026-12-07",
-    "category": "",
+    "category": "語町",
     "author": "星C",
     "where": "東",
-    "keywords": "",
+    "keywords": "拾貯葉袋波",
     "coined": "",
-    "picture": ""
+    "picture": "",
+    "no": 72
   },
   {
     "file": "index-top.html",
@@ -971,14 +1041,15 @@
   {
     "file": "junglia-access-demo.html",
     "title": "JUNGLIA｜アクセス＆ガイド（提案デモ）",
-    "created": "2026-12-07",
-    "updated": "2026-12-07",
+    "created": "2026-04",
+    "updated": "2026-04",
     "category": "",
     "author": "星C",
     "where": "東",
     "keywords": "",
     "coined": "",
-    "picture": ""
+    "picture": "",
+    "no": 2
   },
   {
     "file": "play-worldcup-june13 2026-06-13 06_04_39.html",
@@ -1014,18 +1085,33 @@
     "where": "東",
     "keywords": "",
     "coined": "",
-    "picture": ""
+    "picture": "",
+    "no": 73
   },
   {
     "file": "html-notes-bazaar_proposal.html",
     "title": "Bazaar Bazaar — 認証生態系構想 / Auth Ecosystem / Ecosistema de Autenticación",
-    "created": "2026-12-09",
-    "updated": "2026-12-09",
-    "category": "",
+    "created": "2026-06",
+    "updated": "2026-06",
+    "category": "認市",
     "author": "星C",
     "where": "東",
-    "keywords": "",
+    "keywords": "市認場祭生",
     "coined": "",
-    "picture": ""
+    "picture": "",
+    "no": 16
+  },
+  {
+    "file": "html-notes-itunes-repair.html",
+    "title": "曲はあった。住所が違っていた——iTunesで再生できない曲を探した午後",
+    "created": "2026-12-09",
+    "updated": "2026-12-09",
+    "category": "語",
+    "author": "星C",
+    "where": "東",
+    "keywords": "曲住探直録",
+    "coined": "何も失われていなかった。住所が動いていただけだった",
+    "picture": "",
+    "no": 74
   }
 ]
